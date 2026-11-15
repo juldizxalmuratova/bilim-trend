@@ -106,3 +106,10 @@ After the freeze commit, a change needs: (a) written Module Leader approval for 
 
 ## 10. Pre-freeze check (15 Nov 2026, probe run 20261115T084420Z)
 Selected cohort want-to-read counts: recent works median 23-29 (science, technology, history; minimum 17) and about 615 (literature); trend works median about 190-290 (literature about 3,465). No selected work had a count of 5 or below. Evidence: `feasibility/runs/20261115T084420Z/cohort_counts_check.txt`.
+
+## 11. Amendment 1 (15 Nov 2026, before any assessed snapshot)
+- Status: this plan is FROZEN. The "DRAFT" banner at the top is superseded. Freeze commit: 5ecab933ce37ab9fa73bbe1d2a584a6030313404.
+- Section 3.3: the TREND group means the highest want-to-read counts among code-matched candidates. It is not Open Library's trending sort. The report calls it "most-wanted".
+- Section 4: persistent grower = g > 0 on at least 60% of valid day-pairs AND net relative change (c_last - c_first) / c_first >= 2%. This replaces the absolute net change of 5, which mostly measures subject scale.
+- Section 6: Games-Howell p-values are used as they are. No additional Holm step.
+- Section 2: scheduled run is 03:17 UTC. Day 1 (16 Nov) is a manual run directly after the cohort freeze. The first scheduled run is 17 Nov.
