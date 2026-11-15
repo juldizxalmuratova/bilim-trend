@@ -48,6 +48,7 @@ jobs:
         run: |
           git config user.name "bilimtrend-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d "$OUT" ] || { echo "no output folder, nothing to commit"; exit 0; }
           git add "$OUT"
           git diff --cached --quiet && exit 0
           git commit -m "Collect $(date -u +%F) ($TRIGGER)"
