@@ -77,3 +77,34 @@ def test_ddc_range_boundaries():
     assert ddc_subject("610")[0] is None and ddc_subject("630")[0] is None
     assert ddc_subject("620.1")[0] == "technology" and ddc_subject("629.8")[0] == "technology"
     assert ddc_subject("599.9")[0] == "science" and ddc_subject("500")[0] == "science"
+
+
+# ---- veto must not fire on non-fiction tags (real tags from probe run 20261115T081752Z) ----
+def test_nonfiction_tags_do_not_veto_real_science_books():
+    for tags, ddc in [(["nyt:audio-nonfiction=2018-04-08"], ["523.1", "530.11"]),   # A Brief History of Time
+                      (["Nonfiction"], ["540.7", "540"]),                           # Chemistry
+                      (["Children's non-fiction"], ["570", "574"]),                 # Biology
+                      (["non fiction"], ["591.5", "576.5"]),                        # The Selfish Gene
+                      (["Spanish: Adult Nonfiction"], ["574.87328", "574.191"])]:
+        assert assign_subject({"ddc": ddc, "subject": tags}) == ("science", "assigned"), tags
+
+
+def test_real_fiction_tags_still_veto():
+    assert assign_subject({"ddc": ["581", "582"], "subject": ["Juvenile fiction", "Flowers, fiction"]}) == (None, "fiction_tag")
+    assert assign_subject({"ddc": ["500"], "subject": ["Fiction, general", "Science Fiction"]}) == (None, "fiction_tag")
+
+
+def test_veto_uses_whole_words_not_substrings():
+    assert assign_subject({"ddc": ["530"], "subject": ["Displays", "Playstation"]}) == ("science", "assigned")
+
+
+# ---- code-review finding 2026-11-15: LCC T subclasses that are not technology ----
+def test_home_economics_photography_handicrafts_are_not_technology():
+    assert assign_subject({"lcc": ["TX-0714.0"], "ddc": ["641.5"]}) == (None, "unclassified")   # cookbook
+    assert assign_subject({"lcc": ["TR-0145.0"]})[0] is None                                   # photography
+    assert assign_subject({"lcc": ["TT-0820.0"]})[0] is None                                   # handicrafts
+
+
+def test_engineering_classes_inside_t_are_still_technology():
+    for code in ("TA-0145.0", "TK-5105.0", "TJ-0211.0", "TP-0155.0", "T--0014.5"):
+        assert assign_subject({"lcc": [code]})[0] == "technology", code

@@ -12,6 +12,9 @@ Class ranges (DECISIONS to review; recorded in docs/decision_log.md):
   history    DDC 900-999            LCC D, E, F
   literature DDC 800-899            LCC PN, PQ, PR, PS, PT, PZ
   NOT mapped: medicine 610, agriculture 630, home 640, business/management 650 (LCC H, R, S)
+  LCC class T is technology EXCEPT TR photography, TT handicrafts, TX home economics/cooking
+  (found in review 2026-11-15: cookbooks were labelled technology because DDC 641 is unmapped
+  and an unmapped DDC does not conflict with a mapped LCC). Record in docs/decision_log.md.
 """
 import re
 from collections import Counter
@@ -23,8 +26,20 @@ LCC_MAP = {"Q": "science", "T": "technology", "D": "history", "E": "history",
            "PR": "literature", "PS": "literature", "PT": "literature",
            "PZ": "literature"}
 
-# Fiction-like tags veto Science/Technology (e.g. "Science fiction").
-VETO_SUBSTRINGS = ("fiction", "drama", "poetry", "plays")
+# LCC subclasses carved out of a mapped class (matches the DDC exclusions above).
+LCC_EXCLUDE = {"TR", "TT", "TX"}
+
+# Fiction-like tags veto Science/Technology (e.g. "Science fiction"). "Nonfiction",
+# "non-fiction", "non fiction" and "nyt:...-nonfiction=2018-04-08" must NOT veto
+# (found in probe run 20261115T081752Z: real science books were wrongly vetoed).
+_NONFICTION_RE = re.compile(r"non[\s-]?fiction")
+_FICTION_RE = re.compile(r"\b(fiction|drama|poetry|plays?)\b")
+
+
+def _fiction_like(tag):
+    return bool(_FICTION_RE.search(_NONFICTION_RE.sub(" ", tag.lower())))
+
+
 MIN_SHARE = 0.6
 
 # Real data has "Q--0175.5" (padded single letter) and "PR-2831".
@@ -41,6 +56,8 @@ def lcc_subject(code):
     letters, number = m.group(1).upper(), float(m.group(2))
     if letters == "QA" and 71 <= number < 77:   # computer science
         return "technology", True
+    if letters[:2] in LCC_EXCLUDE:              # photography, handicrafts, home economics
+        return None, True
     for n in (2, 1):  # longest prefix first: QC -> Q, PR -> PR, PE -> none
         if letters[:n] in LCC_MAP:
             return LCC_MAP[letters[:n]], True
@@ -92,8 +109,8 @@ def assign_subject(doc):
     subject = lcc or ddc
     if subject is None:
         return None, "unclassified"
-    tags = " | ".join(t.lower() for t in doc.get("subject", []) if isinstance(t, str))
-    if subject in ("science", "technology") and any(v in tags for v in VETO_SUBSTRINGS):
+    tags = [t for t in doc.get("subject", []) if isinstance(t, str)]
+    if subject in ("science", "technology") and any(_fiction_like(t) for t in tags):
         return None, "fiction_tag"
     return subject, "assigned"
 
