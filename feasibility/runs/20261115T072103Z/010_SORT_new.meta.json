@@ -1,0 +1,9 @@
+{
+  "label": "SORT_new",
+  "request_url": "https://openlibrary.org/search.json?q=subject%3Ascience&sort=new&fields=key%2Ctitle%2Cfirst_publish_year%2Cwant_to_read_count%2Ccurrently_reading_count%2Calready_read_count%2Cedition_count%2Csubject%2Cddc%2Clcc&limit=20",
+  "utc_timestamp": "2026-11-15T07:21:18.816+00:00",
+  "http_status": 200,
+  "elapsed_s": 0.412,
+  "error": null,
+  "json_ok": true
+}

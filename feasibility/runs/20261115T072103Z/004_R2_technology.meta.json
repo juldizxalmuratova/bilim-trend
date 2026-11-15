@@ -1,0 +1,9 @@
+{
+  "label": "R2_technology",
+  "request_url": "https://openlibrary.org/search.json?q=subject%3Atechnology+AND+first_publish_year%3A%5B2020+TO+2026%5D&sort=want_to_read&fields=key%2Ctitle%2Cfirst_publish_year%2Cwant_to_read_count%2Ccurrently_reading_count%2Calready_read_count%2Cedition_count%2Csubject%2Cddc%2Clcc&limit=5",
+  "utc_timestamp": "2026-11-15T07:21:08.617+00:00",
+  "http_status": 200,
+  "elapsed_s": 0.376,
+  "error": null,
+  "json_ok": true
+}
