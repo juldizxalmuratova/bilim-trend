@@ -1,0 +1,9 @@
+{
+  "label": "literature_lcc_prefix_p2",
+  "request_url": "https://openlibrary.org/search.json?q=lcc%3APN%2A+OR+lcc%3APQ%2A+OR+lcc%3APR%2A+OR+lcc%3APS%2A+OR+lcc%3APT%2A+OR+lcc%3APZ%2A&sort=want_to_read&fields=key%2Ctitle%2Cfirst_publish_year%2Csubject%2Cddc%2Clcc&limit=100&offset=100",
+  "utc_timestamp": "2026-11-15T08:19:15.711+00:00",
+  "http_status": 200,
+  "elapsed_s": 4.388,
+  "error": null,
+  "json_ok": true
+}

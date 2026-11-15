@@ -1,0 +1,9 @@
+{
+  "label": "history_ddc_range_p1",
+  "request_url": "https://openlibrary.org/search.json?q=ddc%3A%5B900+TO+999.99%5D&sort=want_to_read&fields=key%2Ctitle%2Cfirst_publish_year%2Csubject%2Cddc%2Clcc&limit=100&offset=0",
+  "utc_timestamp": "2026-11-15T08:18:52.881+00:00",
+  "http_status": 200,
+  "elapsed_s": 1.324,
+  "error": null,
+  "json_ok": true
+}

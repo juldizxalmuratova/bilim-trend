@@ -1,0 +1,8 @@
+science    TREND       n=100 min=  193 median=  294.0 max=  2504  share<=5: 0%
+science    RECENTWANT  n= 50 min=   17 median=   29.0 max=   155  share<=5: 0%
+technology TREND       n=100 min=  139 median=  191.0 max=  1902  share<=5: 0%
+technology RECENTWANT  n= 50 min=   17 median=   23.0 max=    88  share<=5: 0%
+history    TREND       n=100 min=  190 median=  289.5 max=  5383  share<=5: 0%
+history    RECENTWANT  n= 50 min=   18 median=   23.5 max=   182  share<=5: 0%
+literature TREND       n=100 min= 2112 median= 3465.0 max= 40684  share<=5: 0%
+literature RECENTWANT  n= 50 min=  433 median=  614.5 max=  1789  share<=5: 0%
