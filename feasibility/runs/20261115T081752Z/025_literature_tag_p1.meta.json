@@ -1,0 +1,9 @@
+{
+  "label": "literature_tag_p1",
+  "request_url": "https://openlibrary.org/search.json?q=subject%3Aliterature&sort=want_to_read&fields=key%2Ctitle%2Cfirst_publish_year%2Csubject%2Cddc%2Clcc&limit=100&offset=0",
+  "utc_timestamp": "2026-11-15T08:19:03.064+00:00",
+  "http_status": 200,
+  "elapsed_s": 1.6,
+  "error": null,
+  "json_ok": true
+}

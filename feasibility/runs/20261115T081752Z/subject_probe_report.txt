@@ -1,0 +1,39 @@
+Subject discovery probe (PRELIMINARY) run 20261115T081752Z
+sort=want_to_read  pages=2 x 100
+
+subject    strategy   ok      found  got agree other nocode unclass confl fict  agree%
+science    tag        Y      587597  200    11   133      5      38     1   12      6%
+                        distinct works passing the rule for 'science': 11
+science    lcc_prefix Y      880154  200    94    57      0      14     4   31     47%
+                        distinct works passing the rule for 'science': 94
+science    ddc_range  Y      363188  200   141    11      0      10     5   33     70%
+                        distinct works passing the rule for 'science': 141
+science    ddc_prefix Y      363188  200   141    11      0      10     5   33     70%
+                        distinct works passing the rule for 'science': 141
+technology tag        Y      167578  200    38    48      8      63     5   38     19%
+                        distinct works passing the rule for 'technology': 38
+technology lcc_prefix Y      876323  200   138    15      0      14     6   27     69%
+                        distinct works passing the rule for 'technology': 138
+technology ddc_range  Y      309923  200   151     7      0       6    13   23     76%
+                        distinct works passing the rule for 'technology': 151
+technology ddc_prefix Y      801913  200    22    23      0     143     2   10     11%
+                        distinct works passing the rule for 'technology': 22
+history    tag        Y     3501885  200    19   142      0      35     1    3     10%
+                        distinct works passing the rule for 'history': 19
+history    lcc_prefix Y     2136558  200   121    47      0      28     2    2     60%
+                        distinct works passing the rule for 'history': 121
+history    ddc_range  Y      755288  200   144    22      0      29     5    0     72%
+                        distinct works passing the rule for 'history': 144
+history    ddc_prefix Y      755288  200   144    22      0      29     5    0     72%
+                        distinct works passing the rule for 'history': 144
+literature tag        Y     1169708  200   186     1      3      10     0    0     93%
+                        distinct works passing the rule for 'literature': 186
+literature lcc_prefix Y     2255772  200   192     1      0       6     1    0     96%
+                        distinct works passing the rule for 'literature': 192
+literature ddc_range  Y      946706  200   193     1      0       5     1    0     96%
+                        distinct works passing the rule for 'literature': 193
+literature ddc_prefix Y      946712  200   193     1      0       5     1    0     96%
+                        distinct works passing the rule for 'literature': 193
+
+agree% = share of returned works the rule assigns to the queried subject.
+Acceptance (Issue #1): chosen strategy gives >=150 distinct passing works per subject.

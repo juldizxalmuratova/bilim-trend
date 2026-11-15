@@ -1,0 +1,9 @@
+{
+  "label": "technology_ddc_range_p2",
+  "request_url": "https://openlibrary.org/search.json?q=ddc%3A%5B004+TO+006.99%5D+OR+ddc%3A%5B620+TO+629.99%5D+OR+ddc%3A%5B660+TO+699.99%5D&sort=want_to_read&fields=key%2Ctitle%2Cfirst_publish_year%2Csubject%2Cddc%2Clcc&limit=100&offset=100",
+  "utc_timestamp": "2026-11-15T08:18:29.857+00:00",
+  "http_status": 200,
+  "elapsed_s": 1.052,
+  "error": null,
+  "json_ok": true
+}

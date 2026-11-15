@@ -1,0 +1,9 @@
+{
+  "label": "science_ddc_range_p2",
+  "request_url": "https://openlibrary.org/search.json?q=ddc%3A%5B500+TO+599.99%5D&sort=want_to_read&fields=key%2Ctitle%2Cfirst_publish_year%2Csubject%2Cddc%2Clcc&limit=100&offset=100",
+  "utc_timestamp": "2026-11-15T08:18:07.616+00:00",
+  "http_status": 200,
+  "elapsed_s": 1.184,
+  "error": null,
+  "json_ok": true
+}
