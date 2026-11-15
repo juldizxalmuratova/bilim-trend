@@ -1,46 +1,67 @@
-"""Subject assignment for cohort building (rule v1, to be frozen in docs/analysis_plan.md).
+"""Subject assignment for cohort building (rule v2, to be frozen in docs/analysis_plan.md).
 
 Why: on Open Library, work-level `subject`, `ddc` and `lcc` are the UNION over all
 editions of a work, so popular works accumulate stray tags (Romeo and Juliet carries
 "Science", "History" and "Literature" at once). Tags are therefore NOT trusted as the
 label. Classification codes are used by SHARE of codes, not "any code matches".
+
+Class ranges (DECISIONS to review; recorded in docs/decision_log.md):
+  science    DDC 500-599            LCC Q (except QA 71-76.9 = computing)
+  technology DDC 004-006 computing, 620-629 engineering, 660-699 manufacturing/building
+             LCC T, and QA 71-76.9 (computer science sits inside Q in LCC)
+  history    DDC 900-999            LCC D, E, F
+  literature DDC 800-899            LCC PN, PQ, PR, PS, PT, PZ
+  NOT mapped: medicine 610, agriculture 630, home 640, business/management 650 (LCC H, R, S)
 """
 import re
 from collections import Counter
 
 SUBJECTS = ("science", "technology", "history", "literature")
 
-# LCC: letters before the number. History = D (world), E and F (Americas).
-# Literature = PN-PZ only (PA-PM and bare P are language/philology, not literature).
 LCC_MAP = {"Q": "science", "T": "technology", "D": "history", "E": "history",
            "F": "history", "PN": "literature", "PQ": "literature",
            "PR": "literature", "PS": "literature", "PT": "literature",
            "PZ": "literature"}
-# DDC: first digit of the class number.
-DDC_MAP = {"5": "science", "6": "technology", "9": "history", "8": "literature"}
 
 # Fiction-like tags veto Science/Technology (e.g. "Science fiction").
 VETO_SUBSTRINGS = ("fiction", "drama", "poetry", "plays")
 MIN_SHARE = 0.6
 
-_LCC_RE = re.compile(r"^([A-Za-z]{1,3})[-\s]?\d")
-_DDC_RE = re.compile(r"^(\d)")
+# Real data has "Q--0175.5" (padded single letter) and "PR-2831".
+_LCC_RE = re.compile(r"^([A-Za-z]{1,3})[-\s]*(\d+(?:\.\d+)?)")
+# Real data has juvenile "j811.3" and non-numeric "[Fic]" (ignored).
+_DDC_RE = re.compile(r"^[jJ]?(\d{3})(?:\.\d+)?")
 
 
 def lcc_subject(code):
+    """Return (subject or None, parsed_ok)."""
     m = _LCC_RE.match(code.strip()) if isinstance(code, str) else None
     if not m:
         return None, False
-    letters = m.group(1).upper()
-    for n in (2, 1):  # longest prefix first: QC -> Q (science), PR -> PR (literature), PE -> none
+    letters, number = m.group(1).upper(), float(m.group(2))
+    if letters == "QA" and 71 <= number < 77:   # computer science
+        return "technology", True
+    for n in (2, 1):  # longest prefix first: QC -> Q, PR -> PR, PE -> none
         if letters[:n] in LCC_MAP:
             return LCC_MAP[letters[:n]], True
     return None, True
 
 
 def ddc_subject(code):
+    """Return (subject or None, parsed_ok)."""
     m = _DDC_RE.match(code.strip()) if isinstance(code, str) else None
-    return DDC_MAP.get(m.group(1)) if m else None, bool(m)
+    if not m:
+        return None, False
+    n = int(m.group(1))
+    if 4 <= n <= 6 or 620 <= n < 630 or 660 <= n < 700:
+        return "technology", True
+    if 500 <= n < 600:
+        return "science", True
+    if 800 <= n < 900:
+        return "literature", True
+    if 900 <= n < 1000:
+        return "history", True
+    return None, True
 
 
 def _shares(codes, mapper):
@@ -75,3 +96,19 @@ def assign_subject(doc):
     if subject in ("science", "technology") and any(v in tags for v in VETO_SUBSTRINGS):
         return None, "fiction_tag"
     return subject, "assigned"
+
+
+def score_assignments(docs, queried):
+    """Tally how a discovery strategy performed for one queried subject."""
+    c = Counter()
+    for d in docs:
+        got, reason = assign_subject(d)
+        if got == queried:
+            c["agree"] += 1
+        elif got:
+            c["other_subject"] += 1
+        elif reason == "unclassified" and not (d.get("ddc") or d.get("lcc")):
+            c["no_codes"] += 1
+        else:
+            c[reason] += 1
+    return c

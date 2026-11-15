@@ -39,3 +39,41 @@ def test_language_class_is_not_literature_and_us_history_is_history():
 
 def test_one_stray_class_does_not_flip_a_work():
     assert assign_subject({"lcc": ["QC-1.0"] * 9 + ["D-1.0"]})[0] == "science"
+
+
+# ---- strings copied from the real feasibility run 20261115T072103Z ----
+def test_real_single_letter_lcc_with_double_hyphen_is_parsed():
+    # "How the World Really Works": lcc Q-- (science), no ddc. Was wrongly unclassified.
+    assert assign_subject({"lcc": ["Q--0175.50000000.S578 2022", "Q--0173.00000000"]}) == ("science", "assigned")
+    assert assign_subject({"lcc": ["E--0906.00000000.O23 A3 2006", "E--0902.00000000"]})[0] == "history"
+    assert assign_subject({"lcc": ["T--0014.50000000.C62 1996"]})[0] == "technology"
+
+
+def test_juvenile_ddc_prefix_and_fic_marker():
+    assert assign_subject({"ddc": ["811.3", "811.32", "j811.3"]})[0] == "literature"
+    assert assign_subject({"ddc": ["[Fic]"]}) == (None, "unclassified")
+
+
+def test_business_and_medicine_codes_are_not_technology():
+    assert assign_subject({"lcc": ["HD-0069.0", "HD-0069.1"], "ddc": ["658.404"]})[0] is None
+
+
+def test_score_assignments_separates_no_codes_from_other_reasons():
+    from bilimtrend.subjects import score_assignments
+    docs = [{"lcc": ["QC-1.0"]}, {"lcc": ["PR-1.0"]}, {}, {"lcc": ["HD-1.0"]}]
+    c = score_assignments(docs, "science")
+    assert (c["agree"], c["other_subject"], c["no_codes"], c["unclassified"]) == (1, 1, 1, 1)
+
+
+def test_computing_is_technology_not_science():
+    assert assign_subject({"lcc": ["QA-0076.73.P98 B7 2019"], "ddc": ["005.133"]}) == ("technology", "assigned")
+    assert assign_subject({"lcc": ["QA-0076.0"]})[0] == "technology"
+    assert assign_subject({"lcc": ["QA-0039.0"]})[0] == "science"   # maths stays science
+
+
+def test_ddc_range_boundaries():
+    from bilimtrend.subjects import ddc_subject
+    assert ddc_subject("004")[0] == "technology" and ddc_subject("006.3")[0] == "technology"
+    assert ddc_subject("610")[0] is None and ddc_subject("630")[0] is None
+    assert ddc_subject("620.1")[0] == "technology" and ddc_subject("629.8")[0] == "technology"
+    assert ddc_subject("599.9")[0] == "science" and ddc_subject("500")[0] == "science"
