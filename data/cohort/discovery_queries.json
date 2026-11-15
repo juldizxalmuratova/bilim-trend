@@ -1,0 +1,94 @@
+{
+  "page_size": 100,
+  "queries": {
+    "history": {
+      "ddc_or_lcc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[900 TO 999.99] OR lcc:D* OR lcc:E* OR lcc:F*)",
+        "sort": "want_to_read"
+      },
+      "ddc_range": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[900 TO 999.99])",
+        "sort": "want_to_read"
+      },
+      "recent_ddc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[900 TO 999.99]) AND first_publish_year:[2020 TO 2026]",
+        "sort": "want_to_read"
+      },
+      "recent_ddc_lcc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[900 TO 999.99] OR lcc:D* OR lcc:E* OR lcc:F*) AND first_publish_year:[2020 TO 2026]",
+        "sort": "want_to_read"
+      }
+    },
+    "literature": {
+      "ddc_or_lcc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[800 TO 899.99] OR lcc:PN* OR lcc:PQ* OR lcc:PR* OR lcc:PS* OR lcc:PT* OR lcc:PZ*)",
+        "sort": "want_to_read"
+      },
+      "ddc_range": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[800 TO 899.99])",
+        "sort": "want_to_read"
+      },
+      "recent_ddc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[800 TO 899.99]) AND first_publish_year:[2020 TO 2026]",
+        "sort": "want_to_read"
+      },
+      "recent_ddc_lcc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[800 TO 899.99] OR lcc:PN* OR lcc:PQ* OR lcc:PR* OR lcc:PS* OR lcc:PT* OR lcc:PZ*) AND first_publish_year:[2020 TO 2026]",
+        "sort": "want_to_read"
+      }
+    },
+    "science": {
+      "ddc_or_lcc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[500 TO 599.99] OR lcc:Q*)",
+        "sort": "want_to_read"
+      },
+      "ddc_range": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[500 TO 599.99])",
+        "sort": "want_to_read"
+      },
+      "recent_ddc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[500 TO 599.99]) AND first_publish_year:[2020 TO 2026]",
+        "sort": "want_to_read"
+      },
+      "recent_ddc_lcc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[500 TO 599.99] OR lcc:Q*) AND first_publish_year:[2020 TO 2026]",
+        "sort": "want_to_read"
+      }
+    },
+    "technology": {
+      "ddc_or_lcc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[004 TO 006.99] OR ddc:[620 TO 629.99] OR ddc:[660 TO 699.99] OR lcc:T* OR lcc:QA-0071* OR lcc:QA-0072* OR lcc:QA-0073* OR lcc:QA-0074* OR lcc:QA-0075* OR lcc:QA-0076*)",
+        "sort": "want_to_read"
+      },
+      "ddc_range": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[004 TO 006.99] OR ddc:[620 TO 629.99] OR ddc:[660 TO 699.99])",
+        "sort": "want_to_read"
+      },
+      "recent_ddc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[004 TO 006.99] OR ddc:[620 TO 629.99] OR ddc:[660 TO 699.99]) AND first_publish_year:[2020 TO 2026]",
+        "sort": "want_to_read"
+      },
+      "recent_ddc_lcc": {
+        "fields": "key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count",
+        "q": "(ddc:[004 TO 006.99] OR ddc:[620 TO 629.99] OR ddc:[660 TO 699.99] OR lcc:T* OR lcc:QA-0071* OR lcc:QA-0072* OR lcc:QA-0073* OR lcc:QA-0074* OR lcc:QA-0075* OR lcc:QA-0076*) AND first_publish_year:[2020 TO 2026]",
+        "sort": "want_to_read"
+      }
+    }
+  },
+  "source_run": "20261115T084420Z"
+}
