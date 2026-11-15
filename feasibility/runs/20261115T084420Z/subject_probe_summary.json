@@ -1,0 +1,99 @@
+{
+  "run": "20261115T084420Z",
+  "subjects": {
+    "science": {
+      "general": {
+        "n": 312,
+        "missing": 0,
+        "invalid": 0,
+        "zero": 0,
+        "median": 134.5,
+        "p25": 94.25
+      },
+      "recent": {
+        "n": 445,
+        "missing": 1,
+        "invalid": 0,
+        "zero": 0,
+        "median": 2.0,
+        "p25": 1.0
+      },
+      "cohort": {
+        "trend": 100,
+        "recent": 50,
+        "total": 150
+      }
+    },
+    "technology": {
+      "general": {
+        "n": 320,
+        "missing": 0,
+        "invalid": 0,
+        "zero": 0,
+        "median": 100.0,
+        "p25": 73.0
+      },
+      "recent": {
+        "n": 443,
+        "missing": 0,
+        "invalid": 0,
+        "zero": 0,
+        "median": 5,
+        "p25": 2.0
+      },
+      "cohort": {
+        "trend": 100,
+        "recent": 50,
+        "total": 150
+      }
+    },
+    "history": {
+      "general": {
+        "n": 262,
+        "missing": 0,
+        "invalid": 0,
+        "zero": 0,
+        "median": 153.0,
+        "p25": 107.0
+      },
+      "recent": {
+        "n": 544,
+        "missing": 0,
+        "invalid": 0,
+        "zero": 0,
+        "median": 6.0,
+        "p25": 2.0
+      },
+      "cohort": {
+        "trend": 100,
+        "recent": 50,
+        "total": 150
+      }
+    },
+    "literature": {
+      "general": {
+        "n": 356,
+        "missing": 0,
+        "invalid": 0,
+        "zero": 0,
+        "median": 1290.5,
+        "p25": 969.5
+      },
+      "recent": {
+        "n": 462,
+        "missing": 0,
+        "invalid": 0,
+        "zero": 0,
+        "median": 120.0,
+        "p25": 57.0
+      },
+      "cohort": {
+        "trend": 100,
+        "recent": 50,
+        "total": 150
+      }
+    }
+  },
+  "total_unique": 600,
+  "fingerprint": "8fba2fb9077eb986108e3f451aeb283dcdb2a1a3ceb39d83cac1df58800af55e"
+}

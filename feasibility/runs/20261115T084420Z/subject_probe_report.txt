@@ -1,0 +1,53 @@
+Subject discovery probe, round 3 (PRELIMINARY) run 20261115T084420Z
+sort=want_to_read  pages=3 x 100  fields=key,title,first_publish_year,subject,ddc,lcc,want_to_read_count,edition_count
+
+subject    strategy       ok      found  got agree other nocode unclass confl fict  agree%
+science    ddc_range      Y      363188  300   260    15      0      11     7    7     87%
+science    ddc_or_lcc     Y      966767  300   174    94      0      20     6    6     58%
+science    recent_ddc     Y        4570  300   293     0      0       2     4    1     98%
+science    recent_ddc_lcc Y       27415  300   163   111      0      19     6    1     54%
+technology ddc_range      Y      309923  300   256    17      0       7    17    3     85%
+technology ddc_or_lcc     Y      963216  300   191    26      0      66    15    2     64%
+technology recent_ddc     Y        5291  300   275     0      0       2    22    1     92%
+technology recent_ddc_lcc Y       29590  300   211     5      0      76     8    0     70%
+history    ddc_range      Y      755288  300   225    30      0      40     5    0     75%
+history    ddc_or_lcc     Y     2360261  300   169    79      0      48     4    0     56%
+history    recent_ddc     Y        7439  300   295     0      0       4     1    0     98%
+history    recent_ddc_lcc Y       47879  300   285     1      0      14     0    0     95%
+literature ddc_range      Y      946706  300   290     1      0       8     1    0     97%
+literature ddc_or_lcc     Y     2540649  300   286     1      0      12     1    0     95%
+literature recent_ddc     Y       16995  300   300     0      0       0     0    0    100%
+literature recent_ddc_lcc Y       94516  300   298     0      0       2     0    0     99%
+
+RECENT FILTER CHECK (does first_publish_year:[2020 TO 2026] really return 2020-2026?)
+  science    recent_ddc      in-range 300/300  no-year 0
+  science    recent_ddc_lcc  in-range 300/300  no-year 0
+  technology recent_ddc      in-range 300/300  no-year 0
+  technology recent_ddc_lcc  in-range 300/300  no-year 0
+  history    recent_ddc      in-range 300/300  no-year 0
+  history    recent_ddc_lcc  in-range 300/300  no-year 0
+  literature recent_ddc      in-range 300/300  no-year 0
+  literature recent_ddc_lcc  in-range 300/300  no-year 0
+
+COUNT USABILITY of works that pass the rule (want_to_read_count; missing != zero)
+  subject    pool     passing missing  zero    p25  median
+  science    general      312       0     0  94.25   134.5
+  science    recent       445       1     0    1.0     2.0
+  technology general      320       0     0   73.0   100.0
+  technology recent       443       0     0    2.0       5
+  history    general      262       0     0  107.0   153.0
+  history    recent       544       0     0    2.0     6.0
+  literature general      356       0     0  969.5  1290.5
+  literature recent       462       0     0   57.0   120.0
+
+COHORT THE FROZEN RULE WOULD BUILD (trend<= 100, recent<= 50; target 150/subject, minimum 125)
+  subject     trend recent  total  status
+  science       100     50    150  OK
+  technology    100     50    150  OK
+  history       100     50    150  OK
+  literature    100     50    150  OK
+  TOTAL unique works: 600  (cross-subject duplicates dropped by the rule: 0)
+  cohort fingerprint (sha256): 8fba2fb9077eb986108e3f451aeb283dcdb2a1a3ceb39d83cac1df58800af55e
+
+agree% = share of returned works the rule assigns to the queried subject.
+GO/NO-GO: every subject >= 125 and total >= 500, else escalate (docs/analysis_plan.md s3).
