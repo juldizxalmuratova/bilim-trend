@@ -1,0 +1,9 @@
+{
+  "label": "literature_recent_ddc_p2",
+  "request_url": "https://openlibrary.org/search.json?q=%28ddc%3A%5B800+TO+899.99%5D%29+AND+first_publish_year%3A%5B2020+TO+2026%5D&sort=want_to_read&fields=key%2Ctitle%2Cfirst_publish_year%2Csubject%2Cddc%2Clcc%2Cwant_to_read_count%2Cedition_count&limit=100&offset=100",
+  "utc_timestamp": "2026-11-16T03:52:04.407+00:00",
+  "http_status": 200,
+  "elapsed_s": 0.732,
+  "error": null,
+  "json_ok": true
+}

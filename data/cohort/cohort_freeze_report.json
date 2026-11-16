@@ -1,0 +1,41 @@
+{
+  "dry_run": false,
+  "started_utc": "2026-11-16T03:49:51.791+00:00",
+  "finished_utc": "2026-11-16T03:52:22.635+00:00",
+  "git_commit": "601ff473cdcc4a3b8505ce287210ab04043196d8",
+  "freeze_run": "20261116T034951Z",
+  "queries_file": "data/cohort/discovery_queries.json",
+  "source_probe_run": "20261115T084420Z",
+  "queries_file_sha256": "40acd4c2712e97d23132c558c6cef48654a895dc2712f2dd24d64c884254a786",
+  "pages_used": {
+    "science": 3,
+    "technology": 3,
+    "history": 3,
+    "literature": 3
+  },
+  "counts": {
+    "science": {
+      "TREND": 100,
+      "RECENTWANT": 50,
+      "total": 150
+    },
+    "technology": {
+      "TREND": 100,
+      "RECENTWANT": 50,
+      "total": 150
+    },
+    "history": {
+      "TREND": 100,
+      "RECENTWANT": 50,
+      "total": 150
+    },
+    "literature": {
+      "TREND": 100,
+      "RECENTWANT": 50,
+      "total": 150
+    }
+  },
+  "total": 600,
+  "dropped_cross_subject_duplicates": [],
+  "fingerprint": "daceed2266d8e78d8ceb4d0eb0baf7ee55a13f69c89b0c5c24a41aea88fa5ddf"
+}
