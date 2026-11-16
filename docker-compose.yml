@@ -1,0 +1,20 @@
+# Local PostgreSQL for BilimTrend. Start:  docker compose up -d db
+# These credentials are for a throw-away LOCAL database only (not a secret, not a cloud service).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bilimtrend
+      POSTGRES_PASSWORD: bilimtrend
+      POSTGRES_DB: bilimtrend
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bilimtrend -d bilimtrend"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  pgdata:
