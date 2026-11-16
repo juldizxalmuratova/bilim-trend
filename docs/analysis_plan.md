@@ -113,3 +113,8 @@ Selected cohort want-to-read counts: recent works median 23-29 (science, technol
 - Section 4: persistent grower = g > 0 on at least 60% of valid day-pairs AND net relative change (c_last - c_first) / c_first >= 2%. This replaces the absolute net change of 5, which mostly measures subject scale.
 - Section 6: Games-Howell p-values are used as they are. No additional Holm step.
 - Section 2: scheduled run is 03:17 UTC. Day 1 (16 Nov) is a manual run directly after the cohort freeze. The first scheduled run is 17 Nov.
+
+## 12. Amendment 2 (16 Nov 2026, during collection)
+- Section 2: collection attempts run at 03:17, 11:17 and 19:47 UTC. A later attempt does nothing if that UTC day already has a successful run (coverage >= 95%). The 03:17 run remains the main run. All three are labelled "scheduled", and the one-snapshot-per-day rule (scheduled first, then earliest valid observation) is unchanged.
+- Section 2: scheduled runs stop after 2026-12-07 UTC (approval item 2). No manual run is made into data/raw after that day.
+- Reason: GitHub scheduled runs can start late or be skipped, and a lost day costs forecast origins.

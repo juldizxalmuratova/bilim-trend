@@ -173,3 +173,51 @@ def test_run_summary_records_identity_and_per_subject_coverage(tmp_path):
     on_disk = json.loads((rec.run_dir / "run_summary.json").read_text())
     assert on_disk["cohort_fingerprint"] == "fp" and on_disk["trigger"] == "manual"
     assert on_disk["valid_by_subject"] == {k: 2 for k in SUBJECTS} and on_disk["cohort_size"] == 8
+
+
+# ---- backup schedule and approved collection window ----
+def _write_summary(out, day, run_id, **fields):
+    d = out / day / run_id
+    d.mkdir(parents=True)
+    (d / "run_summary.json").write_text(json.dumps({"ok": True, "coverage": 1.0, **fields}))
+
+
+def test_already_collected_needs_an_ok_run_with_high_coverage_on_that_day(tmp_path):
+    assert col.already_collected(tmp_path, "2026-11-17") is False
+    _write_summary(tmp_path, "2026-11-17", "a", coverage=0.80)
+    _write_summary(tmp_path, "2026-11-17", "b", ok=False)
+    assert col.already_collected(tmp_path, "2026-11-17") is False
+    _write_summary(tmp_path, "2026-11-17", "c", coverage=0.97)
+    assert col.already_collected(tmp_path, "2026-11-17") is True
+    assert col.already_collected(tmp_path, "2026-11-18") is False       # other days never count
+
+
+def test_already_collected_ignores_a_corrupt_summary(tmp_path):
+    d = tmp_path / "2026-11-17" / "broken"
+    d.mkdir(parents=True)
+    (d / "run_summary.json").write_text("{not json")
+    assert col.already_collected(tmp_path, "2026-11-17") is False
+
+
+def _cli(tmp_path, monkeypatch, extra, today):
+    path = _write_cohort(tmp_path, make_rows(4))
+    out = tmp_path / "raw"
+    out.mkdir(exist_ok=True)
+    def boom(*a, **k):
+        raise AssertionError("collector must not start a run")
+    monkeypatch.setattr(col, "RunRecorder", boom)
+    return col.main(["--cohort", str(path), "--out", str(out), "--trigger", "scheduled", *extra], today=today), out
+
+
+def test_backup_run_is_skipped_when_the_day_is_already_collected(tmp_path, monkeypatch, capsys):
+    (tmp_path / "raw").mkdir()
+    _write_summary(tmp_path / "raw", "2026-11-20", "first", coverage=1.0)
+    code, out = _cli(tmp_path, monkeypatch, ["--skip-if-collected"], today="2026-11-20")
+    assert code == 0 and "skip" in capsys.readouterr().out
+    assert [p.name for p in (out / "2026-11-20").iterdir()] == ["first"]     # nothing new was created
+
+
+def test_no_collection_after_the_approved_window_ends(tmp_path, monkeypatch, capsys):
+    code, out = _cli(tmp_path, monkeypatch, ["--window-end", "2026-12-07"], today="2026-12-08")
+    assert code == 0 and "outside the approved collection window" in capsys.readouterr().out
+    assert list(out.iterdir()) == []
