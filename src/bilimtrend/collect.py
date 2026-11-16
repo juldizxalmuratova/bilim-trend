@@ -61,6 +61,21 @@ def check_fingerprint(rows, fingerprint_path):
     return actual
 
 
+MIN_COVERAGE_TO_SKIP = 0.95
+
+
+def already_collected(out_base, day, min_coverage=MIN_COVERAGE_TO_SKIP):
+    """True if a run for this UTC day is ok with coverage >= min_coverage (used by backup runs)."""
+    for f in sorted((Path(out_base) / day).glob("*/run_summary.json")):
+        try:
+            summary = json.loads(f.read_text())
+        except ValueError:
+            continue
+        if summary.get("ok") and summary.get("coverage", 0) >= min_coverage:
+            return True
+    return False
+
+
 def _git_commit():
     sha = os.environ.get("GITHUB_SHA")
     if sha:
@@ -175,17 +190,27 @@ def collect(rows, rec, trigger, fingerprint="", sleep=time.sleep):
     return summary
 
 
-def main(argv=None):
+def main(argv=None, today=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--cohort", required=True)
     ap.add_argument("--out", default="data/raw")
     ap.add_argument("--trigger", choices=["scheduled", "manual"], default="manual")
     ap.add_argument("--fingerprint", default=None, help="default: <cohort file>.sha256 next to the cohort")
+    ap.add_argument("--skip-if-collected", action="store_true",
+                    help="do nothing if this UTC day already has a successful run (backup schedules)")
+    ap.add_argument("--window-end", default=None, metavar="YYYY-MM-DD",
+                    help="last UTC day to collect; later runs do nothing (approved window ends 2026-12-07)")
     args = ap.parse_args(argv)
 
+    day = today or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if args.window_end and day > args.window_end:
+        print(f"outside the approved collection window: {day} is after {args.window_end}; nothing collected")
+        return 0
     rows = load_cohort(args.cohort)
     fp = check_fingerprint(rows, args.fingerprint or Path(args.cohort).with_suffix(".sha256"))
-    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if args.skip_if_collected and already_collected(args.out, day):
+        print(f"skip: a successful run for {day} already exists")
+        return 0
     rec = RunRecorder(Path(args.out) / day)
     s = collect(rows, rec, args.trigger, fingerprint=fp)
     c = s["counts"]

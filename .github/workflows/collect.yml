@@ -1,13 +1,17 @@
 name: daily-collect
 
-# Scheduled workflows run only from the default branch (main) and may start late.
-# 03:17 UTC = 08:17 Tashkent; it avoids the busy top-of-hour slot.
+# Scheduled workflows run only from the default branch (main) and GitHub may start them late or skip one.
+# Three attempts per UTC day: 03:17 (08:17 Tashkent, main), 11:17 and 19:47 (backups). A backup does nothing
+# if the day already has a successful run (--skip-if-collected). After 2026-12-07 UTC scheduled runs do
+# nothing (--window-end): collection must not extend automatically (Module Leader, 10 Nov).
 # Tests are deliberately NOT run here: a failing test must never block a day of collection.
-# Manual runs (workflow_dispatch) may point at another cohort file / output folder, which lets
-# the workflow be tested on a branch without touching the assessed data in data/raw.
+# Manual runs (workflow_dispatch) have no guards and may point at another cohort file / output folder,
+# which lets the workflow be tested on a branch without touching the assessed data in data/raw.
 on:
   schedule:
     - cron: "17 3 * * *"
+    - cron: "17 11 * * *"
+    - cron: "47 19 * * *"
   workflow_dispatch:
     inputs:
       cohort:
@@ -34,6 +38,7 @@ jobs:
       COHORT: ${{ inputs.cohort || 'data/cohort/cohort_frozen.csv' }}
       OUT: ${{ inputs.out || 'data/raw' }}
       TRIGGER: ${{ github.event_name == 'schedule' && 'scheduled' || 'manual' }}
+      GUARDS: ${{ github.event_name == 'schedule' && '--skip-if-collected --window-end 2026-12-07' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,7 +47,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Collect frozen cohort
-        run: python -m bilimtrend.collect --cohort "$COHORT" --out "$OUT" --trigger "$TRIGGER"
+        run: python -m bilimtrend.collect --cohort "$COHORT" --out "$OUT" --trigger "$TRIGGER" $GUARDS
       - name: Commit raw data
         if: always()
         run: |
