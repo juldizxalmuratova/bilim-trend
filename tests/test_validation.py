@@ -69,3 +69,21 @@ def test_sort_diagnostic_verdicts_and_missing_reported_separately():
     r = check_descending([2024, None, 2022, 2020], validate_year)
     assert r["verdict"] == "DESCENDING" and r["n_missing_or_invalid"] == 1
     assert check_descending([2020, 2024], validate_year)["verdict"] == "NOT_DESCENDING"
+
+
+def test_check_descending_separates_missing_and_invalid_and_reports_raw_order():
+    # real case from run 20261115T072103Z: far-future years returned by sort=new
+    years = [2542, 2037, 2036, 2036, 2035, None, 2034]
+    r = check_descending(years, validate_year)
+    assert r["verdict"] == "INCONCLUSIVE"
+    assert r["n_valid"] == 0
+    assert r["n_missing"] == 1
+    assert r["n_invalid"] == 6
+    assert r["raw_order"] == "DESCENDING"
+
+
+def test_raw_order_detects_unsorted_valid_years():
+    r = check_descending([2020, 2024, 2022], validate_year)
+    assert r["verdict"] == "NOT_DESCENDING"
+    assert r["raw_order"] == "NOT_DESCENDING"
+    assert r["n_missing"] == 0 and r["n_invalid"] == 0

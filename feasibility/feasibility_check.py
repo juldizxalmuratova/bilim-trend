@@ -112,9 +112,15 @@ def main():
     else:
         log("  no IDs available (R1/R2 failed) -> R3 audit NOT RUN\n")
 
+    new = rec.get("SORT_new", {"q": "subject:science", "sort": "new",
+                               "fields": FIELDS, "limit": 20})
+    d_new = docs_of(new)
+
     # ---- Check 3: failure / provenance evidence -----------------------------
     log("== Check 3: request evidence ==")
-    log(f"  requests attempted: {rec.counter} (see *.meta.json and *.body in the run directory)")
+    n_meta = len(list(rec.run_dir.glob("*.meta.json")))
+    log(f"  requests attempted: {rec.counter}; request files in run directory: {n_meta}; "
+        f"{'COUNTS MATCH' if rec.counter == n_meta else 'COUNT MISMATCH'}")
     for f in sorted(rec.run_dir.glob("*.meta.json")):
         import json
         m = json.loads(f.read_text())
@@ -124,11 +130,11 @@ def main():
 
     # ---- Check 4: sorting diagnostics ---------------------------------------
     log("== Check 4: sort diagnostics ==")
-    new = rec.get("SORT_new", {"q": "subject:science", "sort": "new",
-                               "fields": FIELDS, "limit": 20})
-    d_new = docs_of(new)
     res = check_descending([d.get("first_publish_year") for d in d_new], validate_year)
     log(f"  sort=new (documented: descending first publication year): {res}")
+    log(f"  missing years: {res['n_missing']}; invalid (implausible) years: {res['n_invalid']}; "
+        f"order of raw integer years: {res['raw_order']}")
+    log(f"  raw years returned: {[d.get('first_publish_year') for d in d_new]}")
     for subj in SUBJECTS:
         r1, r2 = results[subj]
         for name, r in (("R1", r1), ("R2", r2)):

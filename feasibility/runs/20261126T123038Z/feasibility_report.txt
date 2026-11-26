@@ -1,0 +1,90 @@
+BilimTrend feasibility report (PRELIMINARY - not assessed data)
+Run directory: 20261126T123038Z
+
+== Check 1: value-level validation ==
+  records sampled: 40  {'valid': 40}
+  want_to_read_count: present=40 genuine_zero=0 absent_or_null=0
+  currently_reading_count: present=40 genuine_zero=4 absent_or_null=0
+  already_read_count: present=40 genuine_zero=1 absent_or_null=0
+  edition_count: present=40 genuine_zero=0 absent_or_null=0
+  NOTE: if counts are ABSENT (not 0) for unpopular works, the analysis plan must
+        state the rule; absent is recorded as missing, never silently as 0.
+
+== Check 1b: subject assignment by classification share ==
+  /works/OL1911336W 'The Day of the Triffids': queried=science -> literature
+  /works/OL20656224W 'The House in the Cerulean Sea': queried=science -> literature
+  /works/OL15168588W 'The Passage': queried=science -> literature
+  /works/OL8783886W 'Charamander Sees a Ghost': queried=science -> unclassified
+  /works/OL81600W 'The Dark Tower': queried=science -> literature
+  /works/OL20965973W 'The Midnight Library': queried=science -> literature
+  /works/OL20716197W 'The Ballad of Songbirds and Snakes': queried=science -> unclassified
+  /works/OL21745884W 'Project Hail Mary': queried=science -> literature
+  /works/OL43426400W 'Sunrise on the Reaping': queried=science -> unclassified
+  /works/OL25799307W 'Why Has Nobody Told Me This Before?': queried=science -> unclassified
+  /works/OL19313405W 'Dictionary ofmedical laboratory sciences': queried=technology -> unclassified
+  /works/OL5279517W 'Lazy Tommy Pumpkinhead': queried=technology -> unclassified
+  /works/OL37851715W 'The Book': queried=technology -> unclassified
+  /works/OL26417584W 'Building a Second Brain': queried=technology -> unclassified
+  /works/OL37826293W 'Nexus': queried=technology -> unclassified
+  /works/OL21674578W 'No Rules Rules': queried=technology -> unclassified
+  /works/OL25283119W 'How the World Really Works': queried=technology -> science
+  /works/OL7095112W 'The Book of Tea': queried=history -> unclassified
+  /works/OL362695W 'Antony and Cleopatra': queried=history -> literature
+  /works/OL1230601W 'Le mythe de Sisyphe': queried=history -> literature
+  /works/OL181101W 'Production forecasting, planning, and control': queried=history -> unclassified
+  /works/OL17531W 'Cleopatra': queried=history -> literature
+  /works/OL27092839W 'As Long As the Lemon Trees Grow': queried=history -> literature
+  /works/OL26443093W 'Babel': queried=history -> literature
+  /works/OL35720357W 'Elon Musk': queried=history -> unclassified
+  /works/OL21912973W 'Changing World Order': queried=history -> unclassified
+  /works/OL37826293W 'Nexus': queried=history -> unclassified
+  /works/OL15654123W 'Dostoevsky, Kierkegaard, Nietzsche, and Kafka': queried=literature -> unclassified
+  /works/OL7095112W 'The Book of Tea': queried=literature -> unclassified
+  /works/OL4074823W 'We Hate Everything But Boys': queried=literature -> conflict
+  history    reassigned:literature  5
+  history    unclassified           5
+  literature agrees                 7
+  literature conflict               1
+  literature unclassified           2
+  science    reassigned:literature  6
+  science    unclassified           4
+  technology agrees                 3
+  technology reassigned:science     1
+  technology unclassified           6
+
+== Check 2: R3 batch lookup audit ==
+  request ok=True requested=37 returned=37
+  missing=[]  unexpected=[]  duplicates=[]
+  R3 AUDIT: PASS
+
+== Check 3: request evidence ==
+  requests attempted: 10; request files in run directory: 10; COUNTS MATCH
+  OK  R1_science: status=200 error=None
+  OK  R2_science: status=200 error=None
+  OK  R1_technology: status=200 error=None
+  OK  R2_technology: status=200 error=None
+  OK  R1_history: status=200 error=None
+  OK  R2_history: status=200 error=None
+  OK  R1_literature: status=200 error=None
+  OK  R2_literature: status=200 error=None
+  OK  R3_batch: status=200 error=None
+  OK  SORT_new: status=200 error=None
+
+== Check 4: sort diagnostics ==
+  sort=new (documented: descending first publication year): {'verdict': 'INCONCLUSIVE', 'n_valid': 0, 'n_missing': 0, 'n_invalid': 20, 'n_missing_or_invalid': 20, 'raw_order': 'DESCENDING'}
+  missing years: 0; invalid (implausible) years: 20; order of raw integer years: DESCENDING
+  raw years returned: [2542, 2037, 2036, 2036, 2035, 2035, 2035, 2035, 2034, 2034, 2034, 2033, 2033, 2033, 2032, 2032, 2032, 2031, 2031, 2031]
+  R1_science want_to_read_count order: {'verdict': 'NOT_DESCENDING', 'n_valid': 5, 'n_missing': 0, 'n_invalid': 0, 'n_missing_or_invalid': 0, 'raw_order': 'NOT_DESCENDING'} (sample of 5; only meaningful if sort is want_to_read)
+  R2_science want_to_read_count order: {'verdict': 'DESCENDING', 'n_valid': 5, 'n_missing': 0, 'n_invalid': 0, 'n_missing_or_invalid': 0, 'raw_order': 'DESCENDING'} (sample of 5; only meaningful if sort is want_to_read)
+  R1_technology want_to_read_count order: {'verdict': 'NOT_DESCENDING', 'n_valid': 5, 'n_missing': 0, 'n_invalid': 0, 'n_missing_or_invalid': 0, 'raw_order': 'NOT_DESCENDING'} (sample of 5; only meaningful if sort is want_to_read)
+  R2_technology want_to_read_count order: {'verdict': 'DESCENDING', 'n_valid': 5, 'n_missing': 0, 'n_invalid': 0, 'n_missing_or_invalid': 0, 'raw_order': 'DESCENDING'} (sample of 5; only meaningful if sort is want_to_read)
+  R1_history want_to_read_count order: {'verdict': 'NOT_DESCENDING', 'n_valid': 5, 'n_missing': 0, 'n_invalid': 0, 'n_missing_or_invalid': 0, 'raw_order': 'NOT_DESCENDING'} (sample of 5; only meaningful if sort is want_to_read)
+  R2_history want_to_read_count order: {'verdict': 'DESCENDING', 'n_valid': 5, 'n_missing': 0, 'n_invalid': 0, 'n_missing_or_invalid': 0, 'raw_order': 'DESCENDING'} (sample of 5; only meaningful if sort is want_to_read)
+  R1_literature want_to_read_count order: {'verdict': 'NOT_DESCENDING', 'n_valid': 5, 'n_missing': 0, 'n_invalid': 0, 'n_missing_or_invalid': 0, 'raw_order': 'NOT_DESCENDING'} (sample of 5; only meaningful if sort is want_to_read)
+  R2_literature want_to_read_count order: {'verdict': 'DESCENDING', 'n_valid': 5, 'n_missing': 0, 'n_invalid': 0, 'n_missing_or_invalid': 0, 'raw_order': 'DESCENDING'} (sample of 5; only meaningful if sort is want_to_read)
+
+== Check 5: conclusion (limited scope) ==
+  This run demonstrates ONLY API access, response structure and usability of the
+  selected fields for a small one-moment sample across four subjects. It does NOT
+  show that ten-plus days give enough variation, that forecasting is reliable,
+  or that the final cohort will reach target coverage.
