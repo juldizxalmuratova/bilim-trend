@@ -126,13 +126,24 @@ def reconcile_ids(requested: Iterable[str], returned: Iterable[str]) -> dict:
 def check_descending(values: Iterable[Any], validator) -> dict:
     """Order diagnostic. Needs >= 2 valid values, else INCONCLUSIVE (never 'descending').
 
-    `validator` maps a raw value to a FieldResult (e.g. validate_year).
+    Missing (null/absent) and invalid (implausible/malformed) values are counted
+    separately. `raw_order` tests the order of the raw integers regardless of
+    plausibility, so an implausible-but-ordered list is visible as such.
     """
     values = list(values)
-    valid = [r.value for r in map(validator, values) if r.status == "ok"]
-    n_missing = len(values) - len(valid)
+    results = [validator(v) for v in values]
+    valid = [r.value for r in results if r.status == "ok"]
+    n_missing = sum(1 for r in results if r.status == "missing")
+    n_invalid = sum(1 for r in results if r.status == "invalid")
+    raw = [v for v in values if isinstance(v, int) and not isinstance(v, bool)]
     if len(valid) < 2:
-        return {"verdict": "INCONCLUSIVE", "n_valid": len(valid), "n_missing_or_invalid": n_missing}
-    desc = all(a >= b for a, b in zip(valid, valid[1:]))
-    return {"verdict": "DESCENDING" if desc else "NOT_DESCENDING",
-            "n_valid": len(valid), "n_missing_or_invalid": n_missing}
+        verdict = "INCONCLUSIVE"
+    else:
+        verdict = "DESCENDING" if all(a >= b for a, b in zip(valid, valid[1:])) else "NOT_DESCENDING"
+    if len(raw) < 2:
+        raw_order = "INCONCLUSIVE"
+    else:
+        raw_order = "DESCENDING" if all(a >= b for a, b in zip(raw, raw[1:])) else "NOT_DESCENDING"
+    return {"verdict": verdict, "n_valid": len(valid), "n_missing": n_missing,
+            "n_invalid": n_invalid, "n_missing_or_invalid": n_missing + n_invalid,
+            "raw_order": raw_order}

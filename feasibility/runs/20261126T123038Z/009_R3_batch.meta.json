@@ -1,0 +1,9 @@
+{
+  "label": "R3_batch",
+  "request_url": "https://openlibrary.org/search.json?q=key%3A%28%2Fworks%2FOL1911336W+OR+%2Fworks%2FOL20656224W+OR+%2Fworks%2FOL15168588W+OR+%2Fworks%2FOL8783886W+OR+%2Fworks%2FOL81600W+OR+%2Fworks%2FOL20965973W+OR+%2Fworks%2FOL20716197W+OR+%2Fworks%2FOL21745884W+OR+%2Fworks%2FOL43426400W+OR+%2Fworks%2FOL25799307W+OR+%2Fworks%2FOL17414W+OR+%2Fworks%2FOL4793287W+OR+%2Fworks%2FOL19313405W+OR+%2Fworks%2FOL7090015W+OR+%2Fworks%2FOL5279517W+OR+%2Fworks%2FOL37851715W+OR+%2Fworks%2FOL26417584W+OR+%2Fworks%2FOL37826293W+OR+%2Fworks%2FOL21674578W+OR+%2Fworks%2FOL25283119W+OR+%2Fworks%2FOL7095112W+OR+%2Fworks%2FOL362695W+OR+%2Fworks%2FOL1230601W+OR+%2Fworks%2FOL181101W+OR+%2Fworks%2FOL17531W+OR+%2Fworks%2FOL27092839W+OR+%2Fworks%2FOL26443093W+OR+%2Fworks%2FOL35720357W+OR+%2Fworks%2FOL21912973W+OR+%2Fworks%2FOL15654123W+OR+%2Fworks%2FOL4074823W+OR+%2Fworks%2FOL262391W+OR+%2Fworks%2FOL27733867W+OR+%2Fworks%2FOL24178205W+OR+%2Fworks%2FOL27818823W+OR+%2Fworks%2FOL26663382W+OR+%2Fworks%2FOL26758111W%29&fields=key%2Ctitle%2Cfirst_publish_year%2Cwant_to_read_count%2Ccurrently_reading_count%2Calready_read_count%2Cedition_count%2Csubject%2Cddc%2Clcc&limit=37",
+  "utc_timestamp": "2026-11-26T12:30:54.004+00:00",
+  "http_status": 200,
+  "elapsed_s": 1.531,
+  "error": null,
+  "json_ok": true
+}
