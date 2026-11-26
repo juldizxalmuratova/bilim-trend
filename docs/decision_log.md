@@ -15,3 +15,5 @@ Record each material decision when it happens: date, decision, alternatives, rea
 - Workflow tested on GitHub Actions with the preview cohort (feasibility/actions_test): 600/600 valid, all 12 batch ID audits clean. Test data is not assessed data.
 - Defect found and fixed: first Actions run failed (wrong cohort path left at default); commit step now skips when no output folder exists.
 - Correction: the earlier version of this entry (commit 4d7f937) stated that the Module Leader had been informed by email on 15 Nov. That was not yet true. This entry replaces it.
+
+- 2026-11-26: Module Leader informed about the TREND wording and the relative persistent-grower rule by email on 16 Nov 2026; reply on 17 Nov 2026: approved. Reply kept in docs/approval/module_leader_approval_2026-11-17.pdf.
