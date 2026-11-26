@@ -1,0 +1,4 @@
+-r requirements.txt
+numpy
+pandas>=3.0
+scikit-learn>=1.4
