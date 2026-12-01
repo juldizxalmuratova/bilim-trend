@@ -1,0 +1,111 @@
+BILIMTREND - REGRESSION DIAGNOSTICS
+=================================================================
+
+1. GROWTH PERCENTAGE DISTRIBUTION
+=================================================================
+Number of books: 600
+Zero growth: 265 (44.17%)
+Positive growth: 334 (55.67%)
+Negative growth: 1 (0.17%)
+Mean: 2.1536%
+Median: 0.4419%
+Standard deviation: 4.6125
+Skewness: 7.3180
+Excess kurtosis: 91.9967
+
+Growth percentage quantiles:
+0.00    -1.818182
+0.01     0.000000
+0.05     0.000000
+0.25     0.000000
+0.50     0.441858
+0.75     2.702703
+0.95     8.928724
+0.99    18.732020
+1.00    72.222222
+
+2. ABSOLUTE CHANGE DISTRIBUTION
+=================================================================
+count    600.000000
+mean      15.581667
+std       34.836848
+min       -1.000000
+1%         0.000000
+5%         0.000000
+25%        0.000000
+50%        2.000000
+75%       16.000000
+95%       72.050000
+99%      165.030000
+max      440.000000
+Absolute-change skewness: 5.5376
+Books with zero absolute change: 265
+
+3. GROWTH MODEL RESIDUAL DIAGNOSTICS
+=================================================================
+Shapiro-Wilk statistic: 0.532619
+Shapiro-Wilk p-value: 5.2032741e-37
+Jarque-Bera statistic: 200448.1583
+Jarque-Bera p-value: 0
+Breusch-Pagan LM statistic: 13.3294
+Breusch-Pagan LM p-value: 0.10100767
+Breusch-Pagan F statistic: 1.6785
+Breusch-Pagan F p-value: 0.10052823
+
+4. INFLUENTIAL OBSERVATIONS
+=================================================================
+Maximum Cook's distance: 0.556519
+Mean Cook's distance: 0.002135
+Books with Cook's distance > 4/n: 19
+
+Top 10 observations by Cook's distance:
+          work_key    subject  list_name  initial_count  final_count  net_change  growth_pct  studentized_residual  cooks_distance  leverage
+/works/OL24235902W    history RECENTWANT             18           31          13   72.222222             19.235006        0.556519  0.021516
+/works/OL42455337W technology RECENTWANT             27           35           8   29.629630              6.260544        0.083623  0.020033
+/works/OL21947791W technology RECENTWANT             88          109          21   23.863636              4.873345        0.076061  0.029063
+/works/OL24233014W technology RECENTWANT             23           28           5   21.739130              4.411304        0.042872  0.020038
+/works/OL24493848W    history RECENTWANT             85          102          17   20.000000              3.625686        0.038293  0.026058
+/works/OL28806933W technology RECENTWANT             24           28           4   16.666667              3.256784        0.023678  0.020009
+/works/OL20781447W    science RECENTWANT             37           43           6   16.216216              3.191010        0.022738  0.020002
+/works/OL22030472W    science RECENTWANT            107          121          14   13.084112              2.459425        0.018300  0.026728
+ /works/OL4569830W    science      TREND            318          382          64   20.125786              3.979552        0.017397  0.010033
+ /works/OL8254843W    science      TREND            203          241          38   18.719212              3.682040        0.017350  0.011625
+
+5. ALTERNATIVE OUTCOME: ASINH(NET CHANGE)
+=================================================================
+This transforms absolute count changes while retaining negative values.
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:       asinh_net_change   R-squared:                       0.492
+Model:                            OLS   Adj. R-squared:                  0.485
+Method:                 Least Squares   F-statistic:                     129.4
+Date:                Tue, 01 Dec 2026   Prob (F-statistic):          1.40e-124
+Time:                        16:15:21   Log-Likelihood:                -1027.5
+No. Observations:                 600   AIC:                             2073.
+Df Residuals:                     591   BIC:                             2113.
+Df Model:                           8                                         
+Covariance Type:                  HC3                                         
+==================================================================================================================
+                                                     coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------------------------------
+Intercept                                         -2.5044      0.376     -6.653      0.000      -3.242      -1.767
+C(subject)[T.technology]                           0.0998      0.164      0.609      0.543      -0.221       0.421
+C(subject)[T.history]                              0.2967      0.174      1.708      0.088      -0.044       0.637
+C(subject)[T.literature]                          -0.3837      0.432     -0.889      0.374      -1.230       0.462
+C(list_name)[T.TREND]                             -0.6922      0.317     -2.183      0.029      -1.314      -0.071
+C(subject)[T.technology]:C(list_name)[T.TREND]     0.1259      0.271      0.464      0.643      -0.406       0.658
+C(subject)[T.history]:C(list_name)[T.TREND]       -0.0405      0.284     -0.143      0.887      -0.597       0.516
+C(subject)[T.literature]:C(list_name)[T.TREND]     1.1085      0.343      3.231      0.001       0.436       1.781
+log_initial                                        0.8106      0.104      7.803      0.000       0.607       1.014
+==============================================================================
+Omnibus:                       19.259   Durbin-Watson:                   1.972
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               10.008
+Skew:                           0.096   Prob(JB):                      0.00671
+Kurtosis:                       2.397   Cond. No.                         71.1
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+6. INTERPRETATION CAUTION
+These diagnostics do not automatically identify a final model. A significant normality test is not, by itself, a reason to reject OLS with robust standard errors. However, severe skewness, influential observations, and a large zero-growth proportion require careful interpretation. The asinh model is a sensitivity analysis, not a replacement selected solely because its results look better.

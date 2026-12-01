@@ -1,0 +1,12 @@
+BILIMTREND - ENVIRONMENT VERIFICATION
+Date: 2026-12-01T16:10:19
+
+Python: 3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]
+Python executable: C:\dev\bilim-trend\.venv\Scripts\python.exe
+
+pandas: 3.1.2
+NumPy: 2.5.5
+SciPy: 1.18.1
+statsmodels: 0.15.0
+
+Result: All required packages imported successfully.

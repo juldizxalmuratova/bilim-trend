@@ -1,0 +1,96 @@
+BILIMTREND - INITIAL COUNT REGRESSION ANALYSIS
+=================================================================
+Observation period: 2026-11-16 to 2026-12-01
+Number of daily files: 16
+Number of works: 600
+Number of observations: 9600
+
+MODEL 1: ADDITIVE MODEL
+=================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             growth_pct   R-squared:                       0.008
+Model:                            OLS   Adj. R-squared:                 -0.001
+Method:                 Least Squares   F-statistic:                     1.437
+Date:                Tue, 01 Dec 2026   Prob (F-statistic):              0.209
+Time:                        16:12:49   Log-Likelihood:                -1765.8
+No. Observations:                 600   AIC:                             3544.
+Df Residuals:                     594   BIC:                             3570.
+Df Model:                           5                                         
+Covariance Type:                  HC3                                         
+============================================================================================
+                               coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------------------
+Intercept                    1.5184      1.603      0.947      0.344      -1.624       4.660
+C(subject)[T.technology]     0.3932      0.547      0.719      0.472      -0.678       1.465
+C(subject)[T.history]        0.6427      0.610      1.054      0.292      -0.552       1.838
+C(subject)[T.literature]    -0.8388      1.042     -0.805      0.421      -2.881       1.203
+C(list_name)[T.TREND]       -0.7693      0.791     -0.973      0.331      -2.319       0.780
+log_initial                  0.1946      0.382      0.510      0.610      -0.554       0.943
+==============================================================================
+Omnibus:                      835.034   Durbin-Watson:                   1.833
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):           208711.795
+Skew:                           7.190   Prob(JB):                         0.00
+Kurtosis:                      93.231   Cond. No.                         57.4
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+MODEL 2: SUBJECT × SELECTION LIST INTERACTION
+=================================================================
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             growth_pct   R-squared:                       0.015
+Model:                            OLS   Adj. R-squared:                  0.002
+Method:                 Least Squares   F-statistic:                     3.168
+Date:                Tue, 01 Dec 2026   Prob (F-statistic):            0.00159
+Time:                        16:12:49   Log-Likelihood:                -1763.6
+No. Observations:                 600   AIC:                             3545.
+Df Residuals:                     591   BIC:                             3585.
+Df Model:                           8                                         
+Covariance Type:                  HC3                                         
+==================================================================================================================
+                                                     coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------------------------------------------
+Intercept                                          1.1415      1.395      0.818      0.413      -1.593       3.876
+C(subject)[T.technology]                           0.2301      1.108      0.208      0.835      -1.941       2.401
+C(subject)[T.history]                              1.7660      1.604      1.101      0.271      -1.377       4.909
+C(subject)[T.literature]                           0.0843      1.342      0.063      0.950      -2.546       2.714
+C(list_name)[T.TREND]                             -0.0341      1.108     -0.031      0.975      -2.205       2.137
+C(subject)[T.technology]:C(list_name)[T.TREND]     0.2317      1.206      0.192      0.848      -2.132       2.596
+C(subject)[T.history]:C(list_name)[T.TREND]       -1.6870      1.668     -1.012      0.312      -4.955       1.581
+C(subject)[T.literature]:C(list_name)[T.TREND]    -1.2969      0.855     -1.516      0.129      -2.973       0.380
+log_initial                                        0.1724      0.363      0.475      0.634      -0.538       0.883
+==============================================================================
+Omnibus:                      829.717   Durbin-Watson:                   1.840
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):           200448.158
+Skew:                           7.115   Prob(JB):                         0.00
+Kurtosis:                      91.405   Cond. No.                         71.1
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC3)
+
+MODEL COMPARISON
+=================================================================
+Model 1 R-squared: 0.0078
+Model 2 R-squared: 0.0149
+Model 1 AIC: 3543.52
+Model 2 AIC: 3545.26
+
+DATA SUMMARY
+=================================================================
+                       count  median    mean      std
+subject    list_name                                 
+science    RECENTWANT     50  0.0000  1.7659   3.9519
+           TREND         100  0.4376  2.1141   3.6548
+technology RECENTWANT     50  0.0000  1.9332   6.4422
+           TREND         100  0.4289  2.5076   3.9400
+history    RECENTWANT     50  0.0000  3.5019  10.7009
+           TREND         100  1.0563  2.1916   2.6845
+literature RECENTWANT     50  1.0553  2.3633   3.0656
+           TREND         100  1.1009  1.3264   1.0841
+
+IMPORTANT LIMITATION
+These are observational comparisons within a selected cohort. The regression does not establish causation. Growth percentage may be skewed and contain many zero values. Residual diagnostics and model assumptions require further inspection.
