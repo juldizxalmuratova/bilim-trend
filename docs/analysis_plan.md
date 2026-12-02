@@ -118,3 +118,10 @@ Selected cohort want-to-read counts: recent works median 23-29 (science, technol
 - Section 2: collection attempts run at 03:17, 11:17 and 19:47 UTC. A later attempt does nothing if that UTC day already has a successful run (coverage >= 95%). The 03:17 run remains the main run. All three are labelled "scheduled", and the one-snapshot-per-day rule (scheduled first, then earliest valid observation) is unchanged.
 - Section 2: scheduled runs stop after 2026-12-07 UTC (approval item 2). No manual run is made into data/raw after that day.
 - Reason: GitHub scheduled runs can start late or be skipped, and a lost day costs forecast origins.
+
+## Amendment 4 (2 Dec 2026, before the model freeze; no test outcome exists yet)
+
+1. Added robustness check: restrict growth pairs to consecutive snapshots whose actual elapsed time (from run_summary started_utc) is 20 to 28 hours. Reason: GitHub started some scheduled runs late (observed gaps 12.9 to 34.6 h; 13 of the first 15 pairs fall inside 20 to 28 h).
+2. The primary metric is unchanged (MAE). RMSE and MAE on non-zero changes are supporting metrics only.
+3. Procedure: `python -m bilimtrend.protocol select-freeze` after the 3 Dec snapshot; each test origin's predictions are committed as predictions/pred_<origin>.csv before the next snapshot is collected; `evaluate` runs once after the 7 Dec snapshot.
+4. Any analysis added after the freeze is labelled post-hoc/exploratory and does not replace the pre-registered results.
