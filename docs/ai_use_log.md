@@ -18,3 +18,5 @@ This log records AI assistance used during development. Claude was used to gener
 ## Attribution and verification note
 
 Git history identifies when files and changes were committed; it does not independently prove which AI tool generated them. Tool attribution above reflects my account of how I used Claude and ChatGPT. Test counts and verification statements refer to the specific development runs recorded, not a claim that every test was run again at final submission.
+
+- 2026-12-02 (evening): AI proposed the freeze protocol commands and the rehearsal. It also suggested opening a new requirement issue without checking that #17 already existed; I found the duplicate in the issue list and closed #17. I ran every command myself and checked the outputs.
