@@ -66,8 +66,12 @@ def split_of(origin):
     return "outside"
 
 
-def make_examples(panel, lookback=LOOKBACK):
-    """Forecast examples for every origin day whose lookback days and target day are all observed."""
+def make_examples(panel, lookback=LOOKBACK, with_target=True, origins=None):
+    """Forecast examples for every origin day whose lookback days (and target day) are all observed.
+
+    with_target=False builds FEATURES ONLY (no target column, the day after the origin is not needed):
+    this is how predictions are made before the outcome exists. `origins` limits the origin days built.
+    """
     if panel.empty:
         return pd.DataFrame()
     counts = panel.pivot(index="work_key", columns="day", values="count")
@@ -78,7 +82,11 @@ def make_examples(panel, lookback=LOOKBACK):
     have = set(counts.columns)
     out = []
     for t in sorted(have):
-        days = [t - timedelta(k) for k in range(lookback, -1, -1)] + [t + timedelta(1)]   # t-3 .. t, t+1
+        if origins is not None and t not in origins:
+            continue
+        days = [t - timedelta(k) for k in range(lookback, -1, -1)]                      # t-3 .. t
+        if with_target:
+            days.append(t + timedelta(1))                                                # t+1 (the outcome)
         if not all(d in have for d in days):
             continue
         c = counts[days].dropna()                     # only works observed on ALL needed days
@@ -88,7 +96,8 @@ def make_examples(panel, lookback=LOOKBACK):
         ex = pd.DataFrame({"work_key": c.index, "origin": t, "target_day": t + timedelta(1)})
         ex["g2"], ex["g1"], ex["g0"] = m[:, 1] - m[:, 0], m[:, 2] - m[:, 1], m[:, 3] - m[:, 2]
         ex["count_t"] = m[:, 3]
-        ex["y"] = m[:, 4] - m[:, 3]                   # target: c(t+1) - c(t)
+        if with_target:
+            ex["y"] = m[:, 4] - m[:, 3]               # target: c(t+1) - c(t)
         ex["log_count"] = np.log1p(m[:, 3])
         ed = editions.loc[c.index, t].to_numpy(dtype=float)
         ex["log_edition"] = np.log1p(ed)              # stays NaN if unknown (imputed on train data only)
@@ -117,3 +126,8 @@ def assert_no_leakage(train, evaluate):
     overlap = set(zip(train["work_key"], train["origin"])) & set(zip(evaluate["work_key"], evaluate["origin"]))
     if overlap:
         raise ValueError(f"leakage: {len(overlap)} (work, origin) rows are in both train and evaluation")
+
+
+def make_features(panel, origin, lookback=LOOKBACK):
+    """Features for ONE origin day, built without the outcome (it may not exist yet)."""
+    return make_examples(panel, lookback, with_target=False, origins={origin})

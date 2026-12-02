@@ -172,3 +172,17 @@ def test_every_project_query_runs_on_loaded_data(conn, tmp_path, sql_file):
         assert "/works/OL1W" in persistent
     if sql_file.name.startswith("06"):          # the missing OL2W observation appears in the audit
         assert any(r[2] == "/works/OL2W" for r in rows)
+
+
+def test_persistent_grower_query_follows_amendment_1_relative_rule(conn, tmp_path):
+    """+4,+6 on 10 (100% net) qualifies; +1,+1 on 1000 (0.2% net) and a flat work do not."""
+    cohort, fp = make_cohort(tmp_path)
+    raw = tmp_path / "raw"
+    series = {"/works/OL1W": [10, 14, 20], "/works/OL2W": [1000, 1001, 1002], "/works/OL3W": [50, 50, 50]}
+    for i, day in enumerate(("2026-11-16", "2026-11-17", "2026-11-18")):
+        make_run(raw, fp, day, f"2026111{6 + i}T032000Z", "scheduled", {k: v[i] for k, v in series.items()})
+    load_all(conn, cohort, raw)
+    sql = next(p for p in QUERIES if p.name.startswith("04"))
+    cols, rows = run_file(conn, sql)
+    flag = {r[1]: r[cols.index("persistent_grower")] for r in rows}
+    assert flag == {"/works/OL1W": True, "/works/OL2W": False, "/works/OL3W": False}

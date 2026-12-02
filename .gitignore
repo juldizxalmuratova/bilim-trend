@@ -4,3 +4,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 # raw feasibility runs are evidence: keep them (do NOT ignore feasibility/runs)
+# local practice output, never commit:
+demo_run/
+rehearsal/
