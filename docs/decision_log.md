@@ -41,3 +41,5 @@ Backup attempts do nothing if that day's collection has already succeeded (`--sk
 - Observed snapshot gaps ranged from 12.9 to 34.6 hours because GitHub Actions scheduled runs could be delayed.
 - A fourth daily backup attempt was added to the collection workflow. This improves the opportunity to collect a snapshot but does not guarantee a snapshot at a fixed 24-hour interval.
 - The 20–28-hour elapsed-time robustness check is documented in the analysis plan but was not implemented in the inspected forecasting code as of 2 December 2026. It must not be reported as a completed analysis unless implemented and tested.
+
+- 2026-12-02: Issue #22 (model freeze, prediction archive, one-time test evaluation) was opened without first checking that #17 already tracked the same work. #17 was closed as a duplicate with a comment pointing to #22. Implementation: PR feat/freeze-protocol. Reason recorded here so the issue history is not misread.
