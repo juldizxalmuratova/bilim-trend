@@ -1,0 +1,63 @@
+{
+  "created_utc": "2026-12-03T04:43:25+00:00",
+  "rehearsal": false,
+  "late_freeze": false,
+  "git_commit": "1b59adeda91554ecef732e158b05dceaac0ddb2b",
+  "model_file": "model.joblib",
+  "model_sha256": "7205a6b76d958b7e8d34d4e500e921912ad55d55cbab5eeb171ff05a77c14b5c",
+  "windows": {
+    "train_first": "2026-11-19",
+    "train_last": "2026-11-28",
+    "val_first": "2026-11-29",
+    "val_last": "2026-12-02",
+    "test_first": "2026-12-03",
+    "test_last": "2026-12-06"
+  },
+  "latest_snapshot_day": "2026-12-03",
+  "rows": {
+    "train": 6000,
+    "validation": 2400,
+    "final_fit": 8400
+  },
+  "hyperparameters": {
+    "ridge": {
+      "alpha": 1000.0
+    },
+    "rf": {
+      "max_depth": 10,
+      "min_samples_leaf": 10
+    }
+  },
+  "validation_mae_by_candidate": {
+    "ridge {'alpha': 0.1}": 1.724833,
+    "ridge {'alpha': 1.0}": 1.724547,
+    "ridge {'alpha': 10.0}": 1.721731,
+    "ridge {'alpha': 100.0}": 1.697616,
+    "ridge {'alpha': 1000.0}": 1.60371,
+    "rf {'max_depth': 3, 'min_samples_leaf': 10}": 1.30375,
+    "rf {'max_depth': 3, 'min_samples_leaf': 30}": 1.325633,
+    "rf {'max_depth': 6, 'min_samples_leaf': 10}": 1.256432,
+    "rf {'max_depth': 6, 'min_samples_leaf': 30}": 1.304639,
+    "rf {'max_depth': 10, 'min_samples_leaf': 10}": 1.218183,
+    "rf {'max_depth': 10, 'min_samples_leaf': 30}": 1.290843
+  },
+  "features": [
+    "g0",
+    "g1",
+    "g2",
+    "log_count",
+    "log_edition",
+    "recent",
+    "subj_science",
+    "subj_technology",
+    "subj_history",
+    "subj_literature"
+  ],
+  "cohort_fingerprint": "daceed2266d8e78d8ceb4d0eb0baf7ee55a13f69c89b0c5c24a41aea88fa5ddf",
+  "versions": {
+    "python": "3.13.14",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}
