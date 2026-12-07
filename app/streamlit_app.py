@@ -83,7 +83,7 @@ elif view.startswith("4"):
             st.dataframe(scores.pivot(index="origin", columns="model", values="mae").round(4),
                          width="stretch")
             st.caption("Mean absolute error of the one-day-ahead change. Predictions are write-once; "
-                       "the official test is evaluated once after the 7 Dec snapshot.")
+                       "the official test was evaluated once, on the origins of 3 and 4 Dec (see the README).")
         if pending:
             st.write(f"Outcome not collected yet for origin(s): {', '.join(pending)}")
 
