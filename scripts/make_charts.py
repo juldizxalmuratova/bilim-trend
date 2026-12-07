@@ -96,14 +96,21 @@ def chart_trajectories(panel, out):
     p = panel[panel["work_key"].isin(base[base > 0].index)].copy()
     p["idx"] = p["count"] / p["work_key"].map(base) - 1
     fig, ax = plt.subplots(figsize=(8, 4.2))
+    ends = {}
+    last_x = 0
     for s in SUBJECTS:
         g = p[p["subject"] == s].groupby("day")["idx"].median() * 100
         if g.empty:
             continue
         x = [(d - first_day).days for d in g.index]
-        ax.plot(x, g.values, color=COLORS[s], linewidth=2)
-        ax.text(x[-1] + 0.15, g.values[-1], s, color=INK, va="center", fontsize=9)
-    ax.set_xlim(0, (panel["day"].max() - first_day).days + 3)
+        ax.plot(x, g.values, color=COLORS[s], linewidth=2.5 if s == "science" else 2,
+                linestyle="--" if s == "technology" else "-", zorder=3 if s == "technology" else 2)
+        ends.setdefault(round(float(g.values[-1]), 4), []).append(s)
+        last_x = x[-1]
+    for yv, names in ends.items():
+        label = " / ".join(names) + ("  (median 0)" if yv == 0 and len(names) > 1 else "")
+        ax.text(last_x + 0.2, yv, label, color=INK, va="center", fontsize=9)
+    ax.set_xlim(0, (panel["day"].max() - first_day).days + 7)
     style(ax, "Median cumulative change in want-to-read count", f"days since {first_day:%d %b}",
           "% change vs first snapshot")
     save(fig, out, "fig4_median_change_over_time.png")
@@ -112,13 +119,14 @@ def chart_trajectories(panel, out):
 def chart_persistent(wt, out):
     e = wt[wt["eligible"]]
     sh = e.groupby("subject")["persistent"].mean().reindex(SUBJECTS)
+    cnt = e.groupby("subject")["persistent"].sum().reindex(SUBJECTS)
     n = e.groupby("subject").size().reindex(SUBJECTS)
     fig, ax = plt.subplots(figsize=(6.5, 3.8))
     bars = ax.bar(SUBJECTS, sh.values * 100, color=[COLORS[s] for s in SUBJECTS], width=0.6)
-    for b, v, k in zip(bars, sh.values, n.values):
-        ax.text(b.get_x() + b.get_width() / 2, v * 100 + 1, f"{v * 100:.0f}%\n(n={int(k)})", ha="center",
-                color=INK, fontsize=9)
-    ax.set_ylim(0, max(10, np.nanmax(sh.values) * 100 * 1.3))
+    for b, v, c, k in zip(bars, sh.values, cnt.values, n.values):
+        ax.text(b.get_x() + b.get_width() / 2, v * 100 + 0.15, f"{int(c)} of {int(k)}\n({v * 100:.1f}%)",
+                ha="center", va="bottom", color=INK, fontsize=9)
+    ax.set_ylim(0, max(4, np.nanmax(sh.values) * 100 * 1.5))
     style(ax, "Persistent growers (g>0 on 60% of pairs, net change >= 2%)", "", "% of eligible works")
     save(fig, out, "fig5_persistent_growers.png")
 
@@ -128,17 +136,31 @@ def chart_robustness(results, out):
     if not path.exists():
         print("skip fig6: run `python -m bilimtrend.stats` first")
         return
-    r = pd.read_csv(path)
-    fig, ax = plt.subplots(figsize=(8.5, 4))
+    r = pd.read_csv(path).reset_index(drop=True)
+    prim = r.iloc[0]
+    fig, ax = plt.subplots(figsize=(10, 4.4))
     y = np.arange(len(r))[::-1]
-    ax.scatter(r["omega2"], y, s=60, color=[COLORS["science"] if ok else COLORS["technology"]
-                                            for ok in r["stable_vs_primary"]], zorder=3)
-    for yi, o, ok in zip(y, r["omega2"], r["stable_vs_primary"]):
-        ax.text(o, yi + 0.28, f"{o:.2f}" + ("" if ok else "  (differs from primary)"), fontsize=8, color=INK)
+    for i, (yi, (_, row)) in enumerate(zip(y, r.iterrows())):
+        o = float(row["omega2"])
+        concl_differs = bool(row["significant"]) != bool(prim["significant"])
+        order_differs = (not bool(row["stable_vs_primary"])) and not concl_differs
+        same_as_primary = i > 0 and bool(np.isclose(row["F"], prim["F"]))
+        if concl_differs:
+            ax.scatter([o], [yi], s=70, color="#d62839", zorder=3)
+            note = "  conclusion differs"
+        elif order_differs:
+            ax.scatter([o], [yi], s=70, facecolors="white", edgecolors="#444444", linewidths=1.6, zorder=3)
+            note = "  subject order differs, conclusion unchanged"
+        else:
+            ax.scatter([o], [yi], s=70, color="#444444", zorder=3)
+            note = "  same as primary: no work excluded" if same_as_primary else ""
+        ov = 0.0 if abs(o) < 0.0005 else o
+        ax.text(max(o, 0) + 0.008, yi, f"omega2 = {ov:.3f}, p = {float(row['p']):.2g}{note}",
+                fontsize=8, color=INK, va="center")
     ax.set_yticks(y)
-    ax.set_yticklabels(r["scenario"].str.replace("primary: ", "", regex=False), fontsize=8)
-    ax.set_xlim(left=min(0, r["omega2"].min() - 0.02))
-    style(ax, "Robustness of H1: effect size (omega-squared) by scenario", "omega-squared", "")
+    ax.set_yticklabels(r["scenario"].str.replace("at least 1 pairs", "at least 1 pair", regex=False), fontsize=8)
+    ax.set_xlim(left=min(0, r["omega2"].min() - 0.02), right=r["omega2"].max() + 0.30)
+    style(ax, "H1 robustness: omega-squared by scenario", "omega-squared (effect size)", "")
     ax.grid(axis="x", color=GRID)
     ax.grid(axis="y", visible=False)
     save(fig, out, "fig6_h1_robustness.png")
