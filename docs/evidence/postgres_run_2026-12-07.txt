@@ -1,0 +1,766 @@
+﻿PostgreSQL 16.16 (EDB binaries, local, no Docker). Run on 2026-12-07 at commit 8a6a34d2a9ef7303c447cfa1cd69e2ca1c587a77.
+pytest tests/test_db.py: 14 passed. Full suite: 156 passed, 0 skipped. Reload of data/raw: already loaded (skipped): 22.
+=== 01_run_health.sql
+run_id            obs_date    trigger    valid_count  missing_count  quarantine_count  coverage_pct  requests  failed_requests  retries  ok  
+----------------  ----------  ---------  -----------  -------------  ----------------  ------------  --------  ---------------  -------  ----
+20261116T035534Z  2026-11-16  manual     600          0              0                 100.0         12        0                0        True
+20261117T023751Z  2026-11-17  scheduled  600          0              0                 100.0         12        0                0        True
+20261118T015216Z  2026-11-18  scheduled  600          0              0                 100.0         12        0                0        True
+20261119T012916Z  2026-11-19  scheduled  600          0              0                 100.0         12        0                0        True
+20261120T012649Z  2026-11-20  scheduled  600          0              0                 100.0         12        0                0        True
+20261121T005724Z  2026-11-21  scheduled  600          0              0                 100.0         12        0                0        True
+20261122T113329Z  2026-11-22  scheduled  600          0              0                 100.0         12        0                0        True
+20261123T002949Z  2026-11-23  scheduled  600          0              0                 100.0         12        0                0        True
+20261124T042714Z  2026-11-24  scheduled  600          0              0                 100.0         12        0                0        True
+20261125T031034Z  2026-11-25  scheduled  600          0              0                 100.0         12        0                0        True
+20261126T022727Z  2026-11-26  scheduled  600          0              0                 100.0         12        0                0        True
+20261127T022456Z  2026-11-27  scheduled  600          0              0                 100.0         12        0                0        True
+20261128T021115Z  2026-11-28  scheduled  600          0              0                 100.0         12        0                0        True
+20261129T004942Z  2026-11-29  scheduled  600          0              0                 100.0         12        0                0        True
+20261130T013821Z  2026-11-30  scheduled  600          0              0                 100.0         12        0                0        True
+20261201T000843Z  2026-12-01  scheduled  600          0              0                 100.0         12        0                0        True
+20261202T090754Z  2026-12-02  scheduled  600          0              0                 100.0         12        0                0        True
+20261203T022957Z  2026-12-03  scheduled  600          0              0                 100.0         12        0                0        True
+20261204T042649Z  2026-12-04  scheduled  600          0              0                 100.0         12        0                0        True
+20261205T020545Z  2026-12-05  scheduled  600          0              0                 100.0         12        0                0        True
+20261206T011525Z  2026-12-06  scheduled  600          0              0                 100.0         12        0                0        True
+20261207T012949Z  2026-12-07  scheduled  600          0              0                 100.0         12        0                0        True
+
+(22 rows)
+=== 02_daily_coverage.sql
+obs_date    subject     works_observed  cohort_works  coverage_pct
+----------  ----------  --------------  ------------  ------------
+2026-11-16  history     150             150           100.0       
+2026-11-16  literature  150             150           100.0       
+2026-11-16  science     150             150           100.0       
+2026-11-16  technology  150             150           100.0       
+2026-11-17  history     150             150           100.0       
+2026-11-17  literature  150             150           100.0       
+2026-11-17  science     150             150           100.0       
+2026-11-17  technology  150             150           100.0       
+2026-11-18  history     150             150           100.0       
+2026-11-18  literature  150             150           100.0       
+2026-11-18  science     150             150           100.0       
+2026-11-18  technology  150             150           100.0       
+2026-11-19  history     150             150           100.0       
+2026-11-19  literature  150             150           100.0       
+2026-11-19  science     150             150           100.0       
+2026-11-19  technology  150             150           100.0       
+2026-11-20  history     150             150           100.0       
+2026-11-20  literature  150             150           100.0       
+2026-11-20  science     150             150           100.0       
+2026-11-20  technology  150             150           100.0       
+2026-11-21  history     150             150           100.0       
+2026-11-21  literature  150             150           100.0       
+2026-11-21  science     150             150           100.0       
+2026-11-21  technology  150             150           100.0       
+2026-11-22  history     150             150           100.0       
+2026-11-22  literature  150             150           100.0       
+2026-11-22  science     150             150           100.0       
+2026-11-22  technology  150             150           100.0       
+2026-11-23  history     150             150           100.0       
+2026-11-23  literature  150             150           100.0       
+2026-11-23  science     150             150           100.0       
+2026-11-23  technology  150             150           100.0       
+2026-11-24  history     150             150           100.0       
+2026-11-24  literature  150             150           100.0       
+2026-11-24  science     150             150           100.0       
+2026-11-24  technology  150             150           100.0       
+2026-11-25  history     150             150           100.0       
+2026-11-25  literature  150             150           100.0       
+2026-11-25  science     150             150           100.0       
+2026-11-25  technology  150             150           100.0       
+2026-11-26  history     150             150           100.0       
+2026-11-26  literature  150             150           100.0       
+2026-11-26  science     150             150           100.0       
+2026-11-26  technology  150             150           100.0       
+2026-11-27  history     150             150           100.0       
+2026-11-27  literature  150             150           100.0       
+2026-11-27  science     150             150           100.0       
+2026-11-27  technology  150             150           100.0       
+2026-11-28  history     150             150           100.0       
+2026-11-28  literature  150             150           100.0       
+2026-11-28  science     150             150           100.0       
+2026-11-28  technology  150             150           100.0       
+2026-11-29  history     150             150           100.0       
+2026-11-29  literature  150             150           100.0       
+2026-11-29  science     150             150           100.0       
+2026-11-29  technology  150             150           100.0       
+2026-11-30  history     150             150           100.0       
+2026-11-30  literature  150             150           100.0       
+2026-11-30  science     150             150           100.0       
+2026-11-30  technology  150             150           100.0       
+2026-12-01  history     150             150           100.0       
+2026-12-01  literature  150             150           100.0       
+2026-12-01  science     150             150           100.0       
+2026-12-01  technology  150             150           100.0       
+2026-12-02  history     150             150           100.0       
+2026-12-02  literature  150             150           100.0       
+2026-12-02  science     150             150           100.0       
+2026-12-02  technology  150             150           100.0       
+2026-12-03  history     150             150           100.0       
+2026-12-03  literature  150             150           100.0       
+2026-12-03  science     150             150           100.0       
+2026-12-03  technology  150             150           100.0       
+2026-12-04  history     150             150           100.0       
+2026-12-04  literature  150             150           100.0       
+2026-12-04  science     150             150           100.0       
+2026-12-04  technology  150             150           100.0       
+2026-12-05  history     150             150           100.0       
+2026-12-05  literature  150             150           100.0       
+2026-12-05  science     150             150           100.0       
+2026-12-05  technology  150             150           100.0       
+2026-12-06  history     150             150           100.0       
+2026-12-06  literature  150             150           100.0       
+2026-12-06  science     150             150           100.0       
+2026-12-06  technology  150             150           100.0       
+2026-12-07  history     150             150           100.0       
+2026-12-07  literature  150             150           100.0       
+2026-12-07  science     150             150           100.0       
+2026-12-07  technology  150             150           100.0       
+
+(88 rows)
+=== 03_work_change_shortlist.sql
+subject     rank_in_subject  work_key            title                                      list_name  first_day   last_day    first_count  last_count  net_change  net_change_pct
+----------  ---------------  ------------------  -----------------------------------------  ---------  ----------  ----------  -----------  ----------  ----------  --------------
+history     1                /works/OL1268413W   ... Trotzdem Ja zum Leben sagen            TREND      2026-11-16  2026-12-07  3858         4002        144         3.73          
+history     2                /works/OL17075811W  Sapiens                                    TREND      2026-11-16  2026-12-07  5383         5454        71          1.32          
+history     3                /works/OL26492W     The Autobiography of Benjamin Franklin     TREND      2026-11-16  2026-12-07  635          692         57          8.98          
+history     4                /works/OL266178W    Het Achterhuis                             TREND      2026-11-16  2026-12-07  2459         2507        48          1.95          
+history     5                /works/OL4147253W   The Last Days of Hitler                    TREND      2026-11-16  2026-12-07  317          360         43          13.56         
+literature  1                /works/OL5735363W   The Hunger Games                           TREND      2026-11-16  2026-12-07  6345         7016        671         10.58         
+literature  2                /works/OL82563W     Harry Potter and the Philosopher's Stone   TREND      2026-11-16  2026-12-07  21225        21629       404         1.90          
+literature  3                /works/OL27310398W  Haunting Adeline                           TREND      2026-11-16  2026-12-07  11359        11675       316         2.78          
+literature  4                /works/OL796465W    O Alquimista                               TREND      2026-11-16  2026-12-07  8772         9085        313         3.57          
+literature  5                /works/OL66554W     Pride and Prejudice                        TREND      2026-11-16  2026-12-07  6906         7169        263         3.81          
+science     1                /works/OL1037811W   Wings of Fire                              TREND      2026-11-16  2026-12-07  2150         2215        65          3.02          
+science     2                /works/OL4569830W   How to solve it                            TREND      2026-11-16  2026-12-07  318          382         64          20.13         
+science     3                /works/OL2538490W   Fundamentals of physics                    TREND      2026-11-16  2026-12-07  590          639         49          8.31          
+science     4                /works/OL15130687W  Chemistry                                  TREND      2026-11-16  2026-12-07  1131         1176        45          3.98          
+science     5                /works/OL8254843W   The Brain That Changes Itself              TREND      2026-11-16  2026-12-07  203          241         38          18.72         
+technology  1                /works/OL1879162W   The Psychology of Everyday Things          TREND      2026-11-16  2026-12-07  797          860         63          7.90          
+technology  2                /works/OL2627594W   Digital literacy                           TREND      2026-11-16  2026-12-07  240          295         55          22.92         
+technology  3                /works/OL257263W    The art of computer programming            TREND      2026-11-16  2026-12-07  278          328         50          17.99         
+technology  4                /works/OL1865037W   Engineering Mechanics, Statics & Dynamics  TREND      2026-11-16  2026-12-07  552          594         42          7.61          
+technology  5                /works/OL1972516W   Code                                       TREND      2026-11-16  2026-12-07  213          252         39          18.31         
+
+(20 rows)
+=== 04_persistent_growers.sql
+subject     work_key            title                                                                                      pairs  positive_pairs  positive_share  net_change  net_rel_change  persistent_grower
+----------  ------------------  -----------------------------------------------------------------------------------------  -----  --------------  --------------  ----------  --------------  -----------------
+literature  /works/OL1168083W   Nineteen Eighty-Four                                                                       21     14              0.67            238         0.0314          True             
+literature  /works/OL893414W    Dune                                                                                       21     16              0.76            97          0.0272          True             
+literature  /works/OL5735363W   The Hunger Games                                                                           21     7               0.33            671         0.1058          False            
+literature  /works/OL82563W     Harry Potter and the Philosopher's Stone                                                   21     12              0.57            404         0.0190          False            
+literature  /works/OL27310398W  Haunting Adeline                                                                           21     8               0.38            316         0.0278          False            
+literature  /works/OL796465W    O Alquimista                                                                               21     9               0.43            313         0.0357          False            
+literature  /works/OL66554W     Pride and Prejudice                                                                        21     10              0.48            263         0.0381          False            
+literature  /works/OL24390422W  Twisted Love                                                                               21     6               0.29            221         0.0160          False            
+literature  /works/OL498556W    Metamorphosis                                                                              21     6               0.29            202         0.0540          False            
+literature  /works/OL8483260W   Diary of a Wimpy Kid                                                                       21     5               0.24            182         0.0268          False            
+literature  /works/OL27729743W  The Housemaid                                                                              21     4               0.19            179         0.0836          False            
+literature  /works/OL492658W    The Lightning Thief                                                                        21     7               0.33            163         0.0272          False            
+literature  /works/OL20646061W  A Good Girl's Guide to Murder                                                              21     5               0.24            159         0.0264          False            
+literature  /works/OL24542623W  Better Than the Movies                                                                     21     11              0.52            148         0.0459          False            
+literature  /works/OL1168007W   Animal Farm                                                                                21     7               0.33            144         0.0349          False            
+history     /works/OL1268413W   ... Trotzdem Ja zum Leben sagen                                                            21     6               0.29            144         0.0373          False            
+literature  /works/OL1230613W   L’étranger                                                                                 21     8               0.38            126         0.0401          False            
+literature  /works/OL21177W     Wuthering Heights                                                                          21     9               0.43            123         0.0382          False            
+literature  /works/OL27482W     The Hobbit                                                                                 21     10              0.48            121         0.0292          False            
+literature  /works/OL20234863W  Girl in Pieces                                                                             21     3               0.14            115         0.0173          False            
+literature  /works/OL5720023W   Twilight                                                                                   21     5               0.24            110         0.0198          False            
+literature  /works/OL5782000W   A Thousand Splendid Suns                                                                   21     5               0.24            108         0.0464          False            
+literature  /works/OL166894W    Преступление и наказание                                                                   21     5               0.24            107         0.0340          False            
+literature  /works/OL257943W    A Game of Thrones                                                                          21     8               0.38            107         0.0090          False            
+literature  /works/OL10263W     Le petit prince                                                                            21     7               0.33            106         0.0258          False            
+literature  /works/OL17370186W  A Little Life                                                                              21     3               0.14            101         0.0232          False            
+literature  /works/OL28952677W  Icebreaker                                                                                 21     6               0.29            98          0.0104          False            
+literature  /works/OL450063W    Frankenstein; or, The Modern Prometheus                                                    21     7               0.33            93          0.0435          False            
+literature  /works/OL85892W     Dracula                                                                                    21     6               0.29            91          0.0397          False            
+literature  /works/OL17352669W  A Court of Thorns and Roses                                                                21     2               0.10            89          0.0222          False            
+literature  /works/OL38128674W  Lights Out                                                                                 21     5               0.24            89          0.0595          False            
+literature  /works/OL20068530W  Verity                                                                                     21     3               0.14            87          0.0171          False            
+literature  /works/OL18020194W  It Ends With Us                                                                            21     4               0.19            85          0.0021          False            
+literature  /works/OL25515697W  Twisted Games                                                                              21     7               0.33            85          0.0159          False            
+literature  /works/OL483391W    Charlotte's Web                                                                            21     5               0.24            84          0.0239          False            
+literature  /works/OL28181491W  God of Malice                                                                              21     2               0.10            81          0.0909          False            
+literature  /works/OL34224558W  Never Lie                                                                                  21     2               0.10            80          0.0613          False            
+literature  /works/OL81613W     It                                                                                         21     6               0.29            80          0.0074          False            
+literature  /works/OL468431W    The Great Gatsby                                                                           21     7               0.33            78          0.0286          False            
+literature  /works/OL19096402W  The Silent Patient                                                                         21     3               0.14            77          0.0141          False            
+literature  /works/OL17850410W  The Cruel Prince                                                                           21     5               0.24            76          0.0142          False            
+literature  /works/OL16142094W  Wonder                                                                                     21     5               0.24            75          0.0246          False            
+literature  /works/OL64365W     Brave New World                                                                            21     6               0.29            74          0.0272          False            
+literature  /works/OL27092839W  As Long As the Lemon Trees Grow                                                            21     1               0.05            73          0.0954          False            
+literature  /works/OL27448W     The Lord of the Rings                                                                      21     3               0.14            72          0.0294          False            
+literature  /works/OL81626W     Carrie                                                                                     21     4               0.19            72          0.0270          False            
+history     /works/OL17075811W  Sapiens                                                                                    21     4               0.19            71          0.0132          False            
+literature  /works/OL29226517W  Fourth Wing                                                                                21     5               0.24            69          0.0219          False            
+science     /works/OL1037811W   Wings of Fire                                                                              21     2               0.10            65          0.0302          False            
+literature  /works/OL38077498W  Little Stranger                                                                            21     4               0.19            65          0.1282          False            
+literature  /works/OL81633W     The Shining                                                                                21     7               0.33            65          0.0205          False            
+literature  /works/OL27818823W  Twisted Lies                                                                               21     7               0.33            64          0.0119          False            
+science     /works/OL4569830W   How to solve it                                                                            21     1               0.05            64          0.2013          False            
+literature  /works/OL5781992W   The Kite Runner                                                                            21     4               0.19            64          0.0243          False            
+technology  /works/OL1879162W   The Psychology of Everyday Things                                                          21     1               0.05            63          0.0790          False            
+literature  /works/OL16014245W  Shatter Me                                                                                 21     4               0.19            62          0.0075          False            
+literature  /works/OL627084W    Lolita                                                                                     21     7               0.33            62          0.0195          False            
+literature  /works/OL28954802W  The Locked Door                                                                            21     1               0.05            60          0.1128          False            
+literature  /works/OL24178205W  The Love Hypothesis                                                                        21     4               0.19            59          0.0067          False            
+history     /works/OL26492W     The Autobiography of Benjamin Franklin                                                     21     7               0.33            57          0.0898          False            
+literature  /works/OL27245843W  Twisted Hate                                                                               21     4               0.19            56          0.0134          False            
+literature  /works/OL1865528W   The Bell Jar                                                                               21     3               0.14            55          0.0227          False            
+technology  /works/OL2627594W   Digital literacy                                                                           21     1               0.05            55          0.2292          False            
+literature  /works/OL27297240W  Hunting Adeline                                                                            21     5               0.24            54          0.0140          False            
+literature  /works/OL20781257W  Midnight Sun                                                                               21     1               0.05            52          0.0699          False            
+literature  /works/OL27733867W  It Starts with Us                                                                          21     7               0.33            51          0.0028          False            
+technology  /works/OL257263W    The art of computer programming                                                            21     2               0.10            50          0.1799          False            
+science     /works/OL2538490W   Fundamentals of physics                                                                    21     1               0.05            49          0.0831          False            
+literature  /works/OL76837W     The Da Vinci Code                                                                          21     7               0.33            49          0.0160          False            
+literature  /works/OL81634W     Misery                                                                                     21     8               0.38            49          0.0171          False            
+literature  /works/OL16336633W  Fifty Shades of Grey                                                                       21     6               0.29            48          0.0079          False            
+literature  /works/OL18203673W  The Seven Husbands of Evelyn Hugo                                                          21     5               0.24            48          0.0096          False            
+history     /works/OL266178W    Het Achterhuis                                                                             21     4               0.19            48          0.0195          False            
+literature  /works/OL3140822W   To Kill a Mockingbird                                                                      21     5               0.24            47          0.0083          False            
+literature  /works/OL82536W     Harry Potter and the Prisoner of Azkaban                                                   21     3               0.14            46          0.0105          False            
+science     /works/OL15130687W  Chemistry                                                                                  21     1               0.05            45          0.0398          False            
+literature  /works/OL82537W     Harry Potter and the Chamber of Secrets                                                    21     6               0.29            45          0.0082          False            
+literature  /works/OL362427W    Romeo and Juliet                                                                           21     12              0.57            44          0.0167          False            
+literature  /works/OL37983939W  God of Fury                                                                                21     4               0.19            44          0.0800          False            
+literature  /works/OL675783W    The Handmaid's Tale                                                                        21     6               0.29            44          0.0149          False            
+literature  /works/OL29983W     Little Women                                                                               21     6               0.29            43          0.0163          False            
+history     /works/OL4147253W   The Last Days of Hitler                                                                    21     1               0.05            43          0.1356          False            
+technology  /works/OL1865037W   Engineering Mechanics, Statics & Dynamics                                                  21     1               0.05            42          0.0761          False            
+literature  /works/OL34028551W  Iron Flame                                                                                 21     2               0.10            42          0.0422          False            
+history     /works/OL47181W     The Rise and Fall of the Third Reich                                                       21     2               0.10            42          0.0857          False            
+literature  /works/OL21703979W  A Court of Silver Flames                                                                   21     2               0.10            41          0.0748          False            
+literature  /works/OL82586W     Harry Potter and the Deathly Hallows                                                       21     6               0.29            41          0.0082          False            
+technology  /works/OL1972516W   Code                                                                                       21     1               0.05            39          0.1831          False            
+literature  /works/OL262421W    The Adventures of Sherlock Holmes [12 stories]                                             21     6               0.29            39          0.0141          False            
+history     /works/OL7698912W   22 cells in Nuremberg                                                                      21     1               0.05            39          0.0434          False            
+literature  /works/OL21745884W  Project Hail Mary                                                                          21     3               0.14            38          0.0320          False            
+science     /works/OL8254843W   The Brain That Changes Itself                                                              21     1               0.05            38          0.1872          False            
+literature  /works/OL31191485W  The Inmate                                                                                 21     1               0.05            37          0.0849          False            
+science     /works/OL7938488W   Molecular Biology of the Cell                                                              21     2               0.10            37          0.0611          False            
+literature  /works/OL16444438W  The Fault in Our Stars                                                                     21     4               0.19            36          0.0092          False            
+science     /works/OL3285486W   Introduction to linear algebra                                                             21     3               0.14            36          0.1446          False            
+literature  /works/OL82565W     Harry Potter and the Half-Blood Prince                                                     21     5               0.24            36          0.0116          False            
+literature  /works/OL45790W     Charlie and the Chocolate Factory                                                          21     4               0.19            35          0.0143          False            
+literature  /works/OL5819962W   The Summer I Turned Pretty                                                                 21     2               0.10            35          0.0083          False            
+literature  /works/OL20019347W  コーヒーが冷めないうちに                                                                               21     3               0.14            34          0.0158          False            
+literature  /works/OL3335245W   The Catcher in the Rye                                                                     21     4               0.19            34          0.0142          False            
+literature  /works/OL20577143W  Ugly Love                                                                                  21     2               0.10            33          0.0053          False            
+history     /works/OL296039W    The discovery of India                                                                     21     2               0.10            33          0.1054          False            
+literature  /works/OL103123W    Fahrenheit 451                                                                             21     5               0.24            32          0.0089          False            
+science     /works/OL20333471W  The Body                                                                                   21     3               0.14            32          0.1250          False            
+literature  /works/OL27965945W  Keeping 13                                                                                 21     3               0.14            31          0.0544          False            
+technology  /works/OL284009W    Software Engineering                                                                       21     1               0.05            31          0.0721          False            
+literature  /works/OL455327W    Lord of the Flies                                                                          21     6               0.29            31          0.0115          False            
+technology  /works/OL19547345W  Black Hat Python                                                                           21     2               0.10            30          0.1124          False            
+science     /works/OL515051W    On the origin of species by means of natural selection                                     21     7               0.33            30          0.0600          False            
+technology  /works/OL16085155W  Steve Jobs                                                                                 21     3               0.14            29          0.0152          False            
+literature  /works/OL45846W     Matilda                                                                                    21     3               0.14            29          0.0110          False            
+history     /works/OL860066W    Se questo è un uomo                                                                        21     1               0.05            29          0.0678          False            
+technology  /works/OL5748544W   The Pragmatic Programmer                                                                   21     1               0.05            28          0.0735          False            
+history     /works/OL17641518W  ההיסטוריה של המחר                                                                          21     2               0.10            27          0.0588          False            
+literature  /works/OL20639427W  One of us is next                                                                          21     1               0.05            27          0.0455          False            
+history     /works/OL134333W    The Second World War                                                                       21     1               0.05            26          0.0547          False            
+literature  /works/OL19667762W  If He Had Been With Me                                                                     21     3               0.14            26          0.0086          False            
+literature  /works/OL20090688W  Red, White & Royal Blue                                                                    21     3               0.14            26          0.0055          False            
+literature  /works/OL5819456W   The Book Thief                                                                             21     4               0.19            26          0.0101          False            
+science     /works/OL85336W     Physics                                                                                    21     1               0.05            26          0.0705          False            
+science     /works/OL15829966W  Cosmos                                                                                     21     2               0.10            25          0.0436          False            
+literature  /works/OL17860744W  A Court of Mist and Fury                                                                   21     2               0.10            25          0.0031          False            
+science     /works/OL222777W    Molecular biology of the gene                                                              21     3               0.14            25          0.0737          False            
+literature  /works/OL16509148W  The Song of Achilles                                                                       21     3               0.14            24          0.0070          False            
+literature  /works/OL24398747W  You'd Be Home Now                                                                          21     1               0.05            24          0.0431          False            
+literature  /works/OL28114312W  Does It Hurt?                                                                              21     3               0.14            24          0.0207          False            
+literature  /works/OL41943074W  Onyx Storm                                                                                 21     2               0.10            24          0.0250          False            
+technology  /works/OL15130328W  The Way Things Work                                                                        21     1               0.05            23          0.1285          False            
+literature  /works/OL20965973W  The Midnight Library                                                                       21     1               0.05            23          0.0106          False            
+literature  /works/OL34113490W  The Housemaid's Secret                                                                     21     1               0.05            23          0.0277          False            
+literature  /works/OL17797857W  One Of Us Is Lying                                                                         21     1               0.05            22          0.0084          False            
+literature  /works/OL81631W     Pet Sematary                                                                               21     6               0.29            22          0.0092          False            
+science     /works/OL1984422W   Physics for scientists and engineers                                                       21     1               0.05            21          0.0402          False            
+technology  /works/OL21947791W  System Design Interview - an Insider's Guide                                               21     1               0.05            21          0.2386          False            
+literature  /works/OL82560W     Harry Potter and the Goblet of Fire                                                        21     3               0.14            21          0.0053          False            
+literature  /works/OL875437W    The Perks of Being a Wallflower                                                            21     4               0.19            21          0.0081          False            
+history     /works/OL1783377W   Long Walk to Freedom                                                                       21     2               0.10            20          0.0462          False            
+literature  /works/OL1846076W   The Giver                                                                                  21     5               0.24            20          0.0084          False            
+literature  /works/OL20808172W  Punk 57                                                                                    21     1               0.05            20          0.0086          False            
+literature  /works/OL21692056W  The Inheritance Games                                                                      21     2               0.10            20          0.0139          False            
+history     /works/OL31677379W  Damnés de la terre                                                                         21     1               0.05            20          0.0673          False            
+science     /works/OL17711762W  Das geheime Leben der Bäume                                                                21     1               0.05            19          0.0892          False            
+technology  /works/OL1865035W   Mechanics of materials                                                                     21     1               0.05            19          0.1180          False            
+science     /works/OL1966488W   The Selfish Gene                                                                           21     2               0.10            19          0.0344          False            
+literature  /works/OL24706481W  Once Upon a Broken Heart                                                                   21     2               0.10            19          0.0157          False            
+literature  /works/OL26758111W  Reminders of Him                                                                           21     2               0.10            19          0.0065          False            
+history     /works/OL2683365W   Notes of a Native Son                                                                      21     4               0.19            19          0.0918          False            
+literature  /works/OL29232835W  God of Wrath                                                                               21     4               0.19            19          0.0313          False            
+literature  /works/OL34955908W  Wildfire                                                                                   21     1               0.05            19          0.0344          False            
+technology  /works/OL16495169W  Social Engineering                                                                         21     1               0.05            18          0.0539          False            
+technology  /works/OL17422847W  Python For Data Analysis                                                                   21     1               0.05            18          0.0570          False            
+technology  /works/OL20006690W  Data science from scratch                                                                  21     1               0.05            17          0.0988          False            
+history     /works/OL24493848W  Black AF History                                                                           21     1               0.05            17          0.2000          False            
+history     /works/OL2683364W   The fire next time                                                                         21     1               0.05            17          0.0371          False            
+literature  /works/OL27090610W  The Ballad of Never After                                                                  21     2               0.10            17          0.0354          False            
+science     /works/OL514629W    "Surely You're Joking, Mr. Feynman"                                                        21     1               0.05            17          0.0450          False            
+history     /works/OL1386647W   Eichmann in Jerusalem                                                                      21     1               0.05            16          0.0569          False            
+history     /works/OL16819897W  Braiding Sweetgrass                                                                        21     2               0.10            16          0.0451          False            
+literature  /works/OL17714701W  The Hate U Give                                                                            21     1               0.05            16          0.0056          False            
+history     /works/OL20667220W  The Hundred Years' War on Palestine                                                        21     1               0.05            16          0.1088          False            
+technology  /works/OL2373712W   Computer Concepts                                                                          21     1               0.05            16          0.0699          False            
+literature  /works/OL26663382W  I'm Glad My Mom Died                                                                       21     1               0.05            16          0.0041          False            
+history     /works/OL28623W     Incidents in the Life of a Slave Girl                                                      21     2               0.10            16          0.0436          False            
+technology  /works/OL2969855W   Thinking with Type                                                                         21     1               0.05            16          0.1119          False            
+science     /works/OL104736W    Philosophiae naturalis principia mathematica                                               21     2               0.10            15          0.0411          False            
+history     /works/OL1815447W   Roots                                                                                      21     2               0.10            15          0.0396          False            
+science     /works/OL1847886W   Fundamentals of Anatomy & Physiology                                                       21     1               0.05            15          0.0704          False            
+science     /works/OL1892617W   A Brief History of Time                                                                    21     2               0.10            15          0.0060          False            
+history     /works/OL20652336W  Hood Feminism                                                                              21     2               0.10            15          0.0824          False            
+literature  /works/OL24236112W  As Good As Dead                                                                            21     3               0.14            15          0.0126          False            
+history     /works/OL3246382W   Dreams from My Father                                                                      21     1               0.05            15          0.0670          False            
+history     /works/OL3477033W   A history of the modern world                                                              21     2               0.10            15          0.0459          False            
+history     /works/OL1285005W   History of the Decline and Fall of the Roman Empire Complete and Unabridged                21     2               0.10            14          0.0411          False            
+technology  /works/OL15190422W  The Boy Who Harnessed the Wind                                                             21     1               0.05            14          0.0560          False            
+science     /works/OL17095301W  What If?                                                                                   21     1               0.05            14          0.0289          False            
+science     /works/OL17598637W  Hidden Figures                                                                             21     2               0.10            14          0.0442          False            
+history     /works/OL1974546W   Into the Wild                                                                              21     2               0.10            14          0.0285          False            
+science     /works/OL22030472W  Lehninger Principles of Biochemistry                                                       21     1               0.05            14          0.1308          False            
+history     /works/OL24235902W  The Bomber Mafia                                                                           21     2               0.10            14          0.7778          False            
+science     /works/OL4308060W   Inorganic chemistry                                                                        21     1               0.05            14          0.0693          False            
+science     /works/OL57249W     Organic chemistry                                                                          21     1               0.05            14          0.0522          False            
+literature  /works/OL679358W    Coraline                                                                                   21     2               0.10            14          0.0051          False            
+technology  /works/OL13618121W  The Art of Game Design                                                                     21     1               0.05            13          0.0909          False            
+science     /works/OL17835813W  Behave                                                                                     21     2               0.10            13          0.0212          False            
+literature  /works/OL34774028W  Powerless                                                                                  21     2               0.10            13          0.0047          False            
+science     /works/OL811195W    What is mathematics?                                                                       21     1               0.05            13          0.0575          False            
+history     /works/OL14864823W  Bury My Heart at Wounded Knee                                                              21     2               0.10            12          0.0580          False            
+technology  /works/OL17840708W  Weapons of Math Destruction                                                                21     1               0.05            12          0.0656          False            
+technology  /works/OL1887971W   Operations management                                                                      21     1               0.05            12          0.0558          False            
+technology  /works/OL19542272W  Linux Basics for Hackers                                                                   21     1               0.05            12          0.0353          False            
+history     /works/OL20017105W  Extreme ownership                                                                          21     2               0.10            12          0.0622          False            
+history     /works/OL22235242W  A Promised Land                                                                            21     2               0.10            12          0.0632          False            
+history     /works/OL22840884W  The India Way                                                                              21     1               0.05            12          0.0566          False            
+technology  /works/OL2674679W   Production for graphic designers                                                           21     1               0.05            12          0.0857          False            
+history     /works/OL2700123W   Hiroshima                                                                                  21     2               0.10            12          0.0591          False            
+history     /works/OL41815W     Eat, Pray, Love                                                                            21     2               0.10            12          0.0315          False            
+science     /works/OL4797379W   University physics                                                                         21     1               0.05            12          0.0405          False            
+history     /works/OL5554274W   Why we struck                                                                              21     1               0.05            12          0.0310          False            
+history     /works/OL14856842W  La Nuit                                                                                    21     2               0.10            11          0.0188          False            
+history     /works/OL15187506W  Michelle Obama in Her Own Words                                                            21     3               0.14            11          0.0166          False            
+technology  /works/OL17363116W  Data Science for Business                                                                  21     1               0.05            11          0.0710          False            
+history     /works/OL27405W     Orientalism                                                                                21     1               0.05            11          0.0417          False            
+history     /works/OL298031W    An autobiography                                                                           21     2               0.10            11          0.0241          False            
+history     /works/OL3246392W   The Audacity of Hope                                                                       21     1               0.05            11          0.0382          False            
+science     /works/OL3270906W   Signals and Systems                                                                        21     2               0.10            11          0.0447          False            
+science     /works/OL3295030W   The Black Swan                                                                             21     1               0.05            11          0.0247          False            
+history     /works/OL4195860W   The power broker: Robert Moses and the fall of New York                                    21     1               0.05            11          0.0385          False            
+science     /works/OL514630W    The Feynman Lectures on Physics                                                            21     1               0.05            11          0.0460          False            
+technology  /works/OL6030812W   Design Patterns                                                                            21     3               0.14            11          0.0621          False            
+history     /works/OL1108523W   A Study of History                                                                         21     1               0.05            10          0.0437          False            
+science     /works/OL1439437W   Madame Curie                                                                               21     1               0.05            10          0.0382          False            
+science     /works/OL151632W    Physics                                                                                    21     2               0.10            10          0.0184          False            
+technology  /works/OL15188875W  The Art of Deception                                                                       21     1               0.05            10          0.0680          False            
+literature  /works/OL17332479W  Six of Crows                                                                               21     4               0.19            10          0.0045          False            
+history     /works/OL17778665W  Killers of the Flower Moon                                                                 21     3               0.14            10          0.0422          False            
+science     /works/OL3259254W   The Structure of Scientific Revolutions                                                    21     1               0.05            10          0.0368          False            
+history     /works/OL78871W     Twelve years a slave                                                                       21     3               0.14            10          0.0347          False            
+history     /works/OL15016014W  Fingerprints of the gods                                                                   21     1               0.05            9           0.0471          False            
+science     /works/OL1884862W   Silent Spring                                                                              21     2               0.10            9           0.0259          False            
+literature  /works/OL25344431W  Lessons in Chemistry                                                                       21     2               0.10            9           0.0205          False            
+history     /works/OL2686145W   Die Vergewaltigung von Nanking                                                             21     1               0.05            9           0.0464          False            
+history     /works/OL28577W     The Souls of Black Folk                                                                    21     5               0.24            9           0.0304          False            
+history     /works/OL3378527W   The Guns of August                                                                         21     1               0.05            9           0.0360          False            
+technology  /works/OL3510869W   Race car vehicle dynamics                                                                  21     1               0.05            9           0.0320          False            
+technology  /works/OL4116756W   Op-amps and linear integrated circuits                                                     21     1               0.05            9           0.0492          False            
+history     /works/OL69178W     Narrative of the life of Frederick Douglass                                                21     4               0.19            9           0.0262          False            
+science     /works/OL1400344W   Advanced Engineering Mathematics                                                           21     2               0.10            8           0.0224          False            
+science     /works/OL16820830W  The Sixth Extinction                                                                       21     2               0.10            8           0.0402          False            
+history     /works/OL17201654W  Between the World and Me                                                                   21     1               0.05            8           0.0229          False            
+science     /works/OL1827306W   Principles of Anatomy and Physiology                                                       21     1               0.05            8           0.0088          False            
+technology  /works/OL19932156W  Fluent Python                                                                              21     1               0.05            8           0.0494          False            
+science     /works/OL3266788W   Statistics for management                                                                  21     1               0.05            8           0.0195          False            
+technology  /works/OL42455337W  Enshittification                                                                           21     1               0.05            8           0.2963          False            
+technology  /works/OL5756124W   Head first Java                                                                            21     1               0.05            8           0.0270          False            
+literature  /works/OL82548W     Harry Potter and the Order of the Phoenix                                                  21     1               0.05            8           0.0021          False            
+history     /works/OL15678068W  Ἱστορίαι                                                                                   21     2               0.10            7           0.0182          False            
+technology  /works/OL17362575W   Fundamentals of Data Structures in C++ 2nd Edition                                        21     1               0.05            7           0.0402          False            
+technology  /works/OL1953422W   Object-Oriented Software Engineering                                                       21     1               0.05            7           0.0427          False            
+literature  /works/OL19713513W  They Both Die at the End                                                                   21     4               0.19            7           0.0033          False            
+history     /works/OL19880287W  They Called Us Enemy                                                                       21     1               0.05            7           0.0320          False            
+science     /works/OL20758206W  Entangled Life                                                                             21     2               0.10            7           0.0680          False            
+science     /works/OL21181790W  The End of Everything (Astrophysically Speaking)                                           21     1               0.05            7           0.1061          False            
+history     /works/OL24340913W  The 1619 Project                                                                           21     1               0.05            7           0.0769          False            
+technology  /works/OL2722063W   Code Complete                                                                              21     1               0.05            7           0.0483          False            
+technology  /works/OL2784125W   Learning Python                                                                            21     2               0.10            7           0.0092          False            
+technology  /works/OL4617640W   The C Programming Language                                                                 21     2               0.10            7           0.0076          False            
+science     /works/OL485863W    Calculus                                                                                   21     1               0.05            7           0.0241          False            
+history     /works/OL60358W     Common Sense                                                                               21     2               0.10            7           0.0314          False            
+technology  /works/OL6035941W   Hacking for Dummies                                                                        21     2               0.10            7           0.0209          False            
+science     /works/OL716850W    Gödel, Escher, Bach                                                                        21     1               0.05            7           0.0125          False            
+technology  /works/OL98218W     The Soul of a New Machine                                                                  21     1               0.05            7           0.0424          False            
+history     /works/OL15455841W  Unbroken                                                                                   21     1               0.05            6           0.0247          False            
+technology  /works/OL17192141W  Automate the Boring Stuff with Python                                                      21     3               0.14            6           0.0209          False            
+technology  /works/OL17920482W  Python crash course                                                                        21     1               0.05            6           0.0359          False            
+science     /works/OL19552275W  Brief Answers to the Big Questions                                                         21     1               0.05            6           0.0278          False            
+science     /works/OL1999763W   Introduction to electrodynamics                                                            21     1               0.05            6           0.0302          False            
+history     /works/OL20086330W  How to Be an Antiracist                                                                    21     2               0.10            6           0.0274          False            
+science     /works/OL20781447W  The Alignment Problem                                                                      21     1               0.05            6           0.1622          False            
+literature  /works/OL22563730W  People We Meet On Vacation                                                                 21     2               0.10            6           0.0108          False            
+literature  /works/OL26955716W  Things We Never Got Over                                                                   21     2               0.10            6           0.0045          False            
+literature  /works/OL28959223W  Heartstopper, Volume Five                                                                  21     3               0.14            6           0.0118          False            
+literature  /works/OL34025404W  The Chalice of the Gods                                                                    21     1               0.05            6           0.0119          False            
+technology  /works/OL520219W    How computers work                                                                         21     1               0.05            6           0.0299          False            
+science     /works/OL74128W     A short history of nearly everything                                                       21     1               0.05            6           0.0051          False            
+history     /works/OL1164736W   Abraham Lincoln                                                                            21     1               0.05            5           0.0086          False            
+technology  /works/OL19809141W  Clean Architecture                                                                         21     1               0.05            5           0.0309          False            
+history     /works/OL2024851W   The Enduring Vision                                                                        21     1               0.05            5           0.0159          False            
+history     /works/OL20870755W  Too Much and Never Enough                                                                  21     1               0.05            5           0.0877          False            
+technology  /works/OL24233014W  Genius Makers                                                                              21     1               0.05            5           0.2174          False            
+literature  /works/OL25088743W  Her Soul to Take                                                                           21     1               0.05            5           0.0093          False            
+science     /works/OL25283119W  How the World Really Works                                                                 21     1               0.05            5           0.0505          False            
+literature  /works/OL26443093W  Babel                                                                                      21     2               0.10            5           0.0110          False            
+technology  /works/OL2784127W   Python                                                                                     21     1               0.05            5           0.0347          False            
+science     /works/OL4288870W   Einstein                                                                                   21     2               0.10            5           0.0177          False            
+literature  /works/OL7924103W   The Eye of the World                                                                       21     1               0.05            5           0.0017          False            
+technology  /works/OL13814659W  The web application hacker's handbook                                                      21     1               0.05            4           0.0212          False            
+technology  /works/OL15111477W  Gray Hat Hacking                                                                           21     1               0.05            4           0.0212          False            
+literature  /works/OL17606111W  Milk and Honey                                                                             21     1               0.05            4           0.0019          False            
+history     /works/OL17917961W  21 Lessons for the 21st Century                                                            21     2               0.10            4           0.0100          False            
+literature  /works/OL18766691W  Where the Crawdads Sing                                                                    21     2               0.10            4           0.0015          False            
+science     /works/OL1907523W   Physical chemistry                                                                         21     1               0.05            4           0.0138          False            
+science     /works/OL19749011W  The Molecule of More                                                                       21     1               0.05            4           0.0161          False            
+science     /works/OL20168133W  Why We Sleep                                                                               21     2               0.10            4           0.0055          False            
+history     /works/OL2056818W   Maus I                                                                                     21     2               0.10            4           0.0045          False            
+literature  /works/OL20734329W  Beach Read                                                                                 21     1               0.05            4           0.0063          False            
+literature  /works/OL24633409W  Credence                                                                                   21     1               0.05            4           0.0027          False            
+technology  /works/OL28806933W  Quantum Supremacy                                                                          21     1               0.05            4           0.1667          False            
+literature  /works/OL35718442W  King of Greed                                                                              21     2               0.10            4           0.0041          False            
+science     /works/OL485861W    Calculus with analytic geometry                                                            21     1               0.05            4           0.0116          False            
+technology  /works/OL7952998W   The Last Lecture                                                                           21     1               0.05            4           0.0153          False            
+science     /works/OL1214190W   Über die spezielle und die allgemeine Relativitätstheorie                                  21     2               0.10            3           0.0106          False            
+science     /works/OL1257866W   Naturalis historia                                                                         21     1               0.05            3           0.0144          False            
+technology  /works/OL14873289W  Python Cookbook                                                                            21     1               0.05            3           0.0200          False            
+technology  /works/OL1643770W   JavaScript                                                                                 21     1               0.05            3           0.0105          False            
+technology  /works/OL17618370W  Clean Code                                                                                 21     3               0.14            3           0.0033          False            
+science     /works/OL1826387W   Introductory Mathematical Analysis                                                         21     1               0.05            3           0.0056          False            
+science     /works/OL1905682W   American Prometheus                                                                        21     1               0.05            3           0.0090          False            
+science     /works/OL1983087W   Biology                                                                                    21     1               0.05            3           0.0033          False            
+science     /works/OL20650151W  Until the End of Time                                                                      21     1               0.05            3           0.0968          False            
+literature  /works/OL24231383W  The Hawthorne Legacy                                                                       21     1               0.05            3           0.0066          False            
+literature  /works/OL24457490W  You've Reached Sam                                                                         21     1               0.05            3           0.0017          False            
+history     /works/OL24663287W  The Dawn of Everything                                                                     21     1               0.05            3           0.0152          False            
+science     /works/OL27846773W  The Song of the Cell                                                                       21     3               0.14            3           0.0366          False            
+science     /works/OL2824012W   The Visual Display of Quantitative Information                                             21     1               0.05            3           0.0133          False            
+technology  /works/OL53184W     The C++ programming language                                                               21     1               0.05            3           0.0149          False            
+technology  /works/OL58235W     Management information systems                                                             21     1               0.05            3           0.0043          False            
+history     /works/OL5823995W   A Piece of Cake                                                                            21     1               0.05            3           0.0150          False            
+history     /works/OL6842843W   India From Curzon to Nehru and After                                                       21     1               0.05            3           0.0109          False            
+technology  /works/OL7938163W   Advances in Computers, Volume 49 (Advances in Computers)                                   21     1               0.05            3           0.0152          False            
+science     /works/OL15899W     Chaos                                                                                      21     1               0.05            2           0.0101          False            
+technology  /works/OL17341092W  JavaScript and jQuery                                                                      21     1               0.05            2           0.0125          False            
+science     /works/OL17627866W  Guyton and Hall textbook of medical physiology                                             21     1               0.05            2           0.0095          False            
+technology  /works/OL19827983W  Artificial Intelligence and Soft Computing                                                 21     1               0.05            2           0.0132          False            
+technology  /works/OL20155144W  Python Crash Course, 2nd Edition                                                           21     1               0.05            2           0.0069          False            
+literature  /works/OL20354498W  Heartstopper, Volume 1                                                                     21     2               0.10            2           0.0006          False            
+technology  /works/OL2035966W   SQL for Dummies                                                                            21     1               0.05            2           0.0131          False            
+history     /works/OL20652384W  Stamped                                                                                    21     1               0.05            2           0.0155          False            
+technology  /works/OL20799566W  PHP & MySQL                                                                                21     1               0.05            2           0.0061          False            
+science     /works/OL21887176W  Seven and a Half Lessons about the Brain                                                   21     1               0.05            2           0.0588          False            
+science     /works/OL22004853W  What Is Life?                                                                              21     1               0.05            2           0.1176          False            
+history     /works/OL22061778W  Somebody's Daughter                                                                        21     1               0.05            2           0.0667          False            
+history     /works/OL23095423W  How the Word Is Passed                                                                     21     1               0.05            2           0.0328          False            
+history     /works/OL23517025W  Madhouse at the End of the Earth                                                           21     1               0.05            2           0.0909          False            
+history     /works/OL24487940W  Powers and Thrones                                                                         21     1               0.05            2           0.0909          False            
+history     /works/OL24522613W  All That She Carried                                                                       21     1               0.05            2           0.0667          False            
+literature  /works/OL28695130W  I Fell in Love with Hope                                                                   21     1               0.05            2           0.0012          False            
+science     /works/OL3296480W   The botany of desire                                                                       21     1               0.05            2           0.0103          False            
+technology  /works/OL4781294W   Introduction to Algorithms                                                                 21     2               0.10            2           0.0031          False            
+history     /works/OL827357W    Zen and the Art of Motorcycle Maintenance                                                  21     1               0.05            2           0.0040          False            
+history     /works/OL891707W    Shipwreck at the Bottom of the World                                                       21     1               0.05            2           0.0102          False            
+history     /works/OL1168169W   Homage to Catalonia                                                                        21     1               0.05            1           0.0034          False            
+science     /works/OL17319280W  Superintelligence                                                                          21     1               0.05            1           0.0036          False            
+technology  /works/OL17659741W  Storytelling with Data                                                                     21     1               0.05            1           0.0040          False            
+technology  /works/OL1854541W   Operating System Concepts                                                                  21     1               0.05            1           0.0052          False            
+technology  /works/OL19293745W  Designing Data-Intensive Applications                                                      21     1               0.05            1           0.0058          False            
+literature  /works/OL20018811W  November 9                                                                                 21     1               0.05            1           0.0003          False            
+history     /works/OL20636364W  The Oldest Student                                                                         21     1               0.05            1           0.0357          False            
+science     /works/OL20755511W  Competing in the Age of AI                                                                 21     1               0.05            1           0.0588          False            
+history     /works/OL20847866W  Paying the Land                                                                            21     1               0.05            1           0.0500          False            
+history     /works/OL21869250W  Light of Days                                                                              21     1               0.05            1           0.0526          False            
+history     /works/OL21874044W  Blackout                                                                                   21     1               0.05            1           0.0385          False            
+history     /works/OL22359281W  Four Hundred Souls                                                                         21     1               0.05            1           0.0417          False            
+science     /works/OL24410778W  Immune                                                                                     21     1               0.05            1           0.0065          False            
+literature  /works/OL26350090W  Love on the Brain                                                                          21     1               0.05            1           0.0010          False            
+technology  /works/OL27810329W  Survival of the Richest                                                                    21     1               0.05            1           0.0476          False            
+technology  /works/OL3510570W   The Mythical Man-Month                                                                     21     1               0.05            1           0.0043          False            
+history     /works/OL3524935W   Midnight in the Garden of Good and Evil                                                    21     1               0.05            1           0.0043          False            
+history     /works/OL357501W    Up from Slavery                                                                            21     1               0.05            1           0.0053          False            
+history     /works/OL5845899W   Chasing Lincoln's killer                                                                   21     1               0.05            1           0.0043          False            
+science     /works/OL100903W    Calculus                                                                                   21     0               0.00            0           0.0000          False            
+history     /works/OL1067314W   Mein Kampf                                                                                 21     0               0.00            0           0.0000          False            
+history     /works/OL106813W    Lies My Teacher Told Me                                                                    21     0               0.00            0           0.0000          False            
+history     /works/OL11354728W  Why I am an atheist                                                                        21     0               0.00            0           0.0000          False            
+science     /works/OL14996338W  Mathematics                                                                                21     0               0.00            0           0.0000          False            
+science     /works/OL15161165W  Human Anatomy & Physiology                                                                 21     0               0.00            0           0.0000          False            
+science     /works/OL15399118W  Anatomy                                                                                    21     0               0.00            0           0.0000          False            
+history     /works/OL15584860W  The Travels of Marco Polo                                                                  21     0               0.00            0           0.0000          False            
+science     /works/OL15589905W  Bioethics and Moral Decisions                                                              21     0               0.00            0           0.0000          False            
+history     /works/OL15714637W  Śmierć Miasta                                                                              21     0               0.00            0           0.0000          False            
+history     /works/OL15845961W  Wild Swans                                                                                 21     0               0.00            0           0.0000          False            
+history     /works/OL15858520W  India after Gandhi                                                                         21     0               0.00            0           0.0000          False            
+technology  /works/OL16283060W  Green Illusions                                                                            21     0               0.00            0           0.0000          False            
+history     /works/OL1629183W   History of the Filipino People                                                             21     0               0.00            0           0.0000          False            
+history     /works/OL16491346W  Social studies Guyana                                                                      21     0               0.00            0           0.0000          False            
+technology  /works/OL16524136W  Steve Jobs                                                                                 21     0               0.00            0           0.0000          False            
+history     /works/OL16644176W  A concise history of Pakistan                                                              21     0               0.00            0           0.0000          False            
+technology  /works/OL16979883W  Electrical engineering                                                                     21     0               0.00            0           0.0000          False            
+science     /works/OL17346434W  La vida secreta de la mente                                                                21     0               0.00            0           0.0000          False            
+history     /works/OL1751683W   Freedom at Midnight                                                                        21     0               0.00            0           0.0000          False            
+science     /works/OL17623410W  Pearson Chemistry (Student Edition)                                                        21     0               0.00            0           0.0000          False            
+science     /works/OL17710047W  Astrophysics for People in a Hurry                                                         21     0               0.00            0           0.0000          False            
+science     /works/OL17786366W  Prescott's microbiology                                                                    21     0               0.00            0           0.0000          False            
+history     /works/OL1784164W   Rizal without the overcoat                                                                 21     0               0.00            0           0.0000          False            
+science     /works/OL18199470W  A Mind for Numbers                                                                         21     0               0.00            0           0.0000          False            
+science     /works/OL1827302W   Microbiology                                                                               21     0               0.00            0           0.0000          False            
+technology  /works/OL18289083W  Faith, Keyes, and Clark's Industrial chemicals                                             21     0               0.00            0           0.0000          False            
+technology  /works/OL1865034W   Engineering Mechanics, Statics                                                             21     0               0.00            0           0.0000          False            
+technology  /works/OL1865036W   Structural analysis                                                                        21     0               0.00            0           0.0000          False            
+science     /works/OL1892616W   The theory of everything                                                                   21     0               0.00            0           0.0000          False            
+history     /works/OL1915012W   The Hiding Place                                                                           21     0               0.00            0           0.0000          False            
+history     /works/OL1924195W   Hitler (Profiles in Power)                                                                 21     0               0.00            0           0.0000          False            
+science     /works/OL1930743W   Conceptual physics                                                                         21     0               0.00            0           0.0000          False            
+history     /works/OL1938043W   Fear no evil                                                                               21     0               0.00            0           0.0000          False            
+history     /works/OL19597448W  Documentary sources of Philippine history                                                  21     0               0.00            0           0.0000          False            
+science     /works/OL19669698W  Campbell biology                                                                           21     0               0.00            0           0.0000          False            
+science     /works/OL1975314W   Biology                                                                                    21     0               0.00            0           0.0000          False            
+science     /works/OL1983083W   Biology                                                                                    21     0               0.00            0           0.0000          False            
+technology  /works/OL1983429W   Microprocessor Architecture, Programming, and Applications with the 8085                   21     0               0.00            0           0.0000          False            
+technology  /works/OL19980166W  HTML & CSS                                                                                 21     0               0.00            0           0.0000          False            
+technology  /works/OL2046583W   How cars work                                                                              21     0               0.00            0           0.0000          False            
+history     /works/OL20542W     When I was Puerto Rican                                                                    21     0               0.00            0           0.0000          False            
+history     /works/OL20644290W  A Black Women's History of the United States                                               21     0               0.00            0           0.0000          False            
+history     /works/OL20648299W  A Very Stable Genius                                                                       21     0               0.00            0           0.0000          False            
+history     /works/OL20651950W  The Splendid and the Vile                                                                  21     0               0.00            0           0.0000          False            
+science     /works/OL20652704W  The Future We Choose                                                                       21     0               0.00            0           0.0000          False            
+history     /works/OL20653266W  Minor Feelings                                                                             21     0               0.00            0           0.0000          False            
+technology  /works/OL20657752W  How to Build a Car                                                                         21     0               0.00            0           0.0000          False            
+technology  /works/OL20662666W  The Alchemy of Us                                                                          21     0               0.00            0           0.0000          False            
+history     /works/OL20697265W  Disunited Nations                                                                          21     0               0.00            0           0.0000          False            
+technology  /works/OL20709638W  Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow                         21     0               0.00            0           0.0000          False            
+science     /works/OL20732649W  Why Fish Don't Exist                                                                       21     0               0.00            0           0.0000          False            
+technology  /works/OL20761723W  Starting Out with Python                                                                   21     0               0.00            0           0.0000          False            
+history     /works/OL20862875W  Almost American Girl                                                                       21     0               0.00            0           0.0000          False            
+history     /works/OL20866284W  Azadi                                                                                      21     0               0.00            0           0.0000          False            
+science     /works/OL20878294W  Livewired                                                                                  21     0               0.00            0           0.0000          False            
+history     /works/OL20892441W  How to Destroy America in Three Easy Steps                                                 21     0               0.00            0           0.0000          False            
+literature  /works/OL20901884W  The Things We Leave Unfinished                                                             21     0               0.00            0           0.0000          False            
+technology  /works/OL20902866W  Modern Full-Stack Development                                                              21     0               0.00            0           0.0000          False            
+history     /works/OL20917149W  Too Much and Never Enough                                                                  21     0               0.00            0           0.0000          False            
+science     /works/OL20927842W  Science Fictions                                                                           21     0               0.00            0           0.0000          False            
+technology  /works/OL20979914W  If Then                                                                                    21     0               0.00            0           0.0000          False            
+technology  /works/OL2164769W   The Stranger at the Pentagon                                                               21     0               0.00            0           0.0000          False            
+technology  /works/OL21655069W  Deep Learning for Coders with fastai and Pytorch                                           21     0               0.00            0           0.0000          False            
+history     /works/OL21658154W  The Sword and the Shield                                                                   21     0               0.00            0           0.0000          False            
+history     /works/OL21664163W  Children of Ash and Elm                                                                    21     0               0.00            0           0.0000          False            
+history     /works/OL21664820W  Nine Lives of Pakistan                                                                     21     0               0.00            0           0.0000          False            
+technology  /works/OL21665266W  Laws of UX                                                                                 21     0               0.00            0           0.0000          False            
+science     /works/OL21672733W  Jaws                                                                                       21     0               0.00            0           0.0000          False            
+science     /works/OL21675602W  Cambridge International AS and a Level Biology Coursebook with Digital Access (2 Years)    21     0               0.00            0           0.0000          False            
+technology  /works/OL21678439W  Computer Organization and Design MIPS Edition                                              21     0               0.00            0           0.0000          False            
+science     /works/OL21683621W  Extraterrestrial                                                                           21     0               0.00            0           0.0000          False            
+technology  /works/OL21684887W  How to Build a Motorcycle                                                                  21     0               0.00            0           0.0000          False            
+history     /works/OL21685155W  Pakistans Foreign Policy 1947-2019                                                         21     0               0.00            0           0.0000          False            
+technology  /works/OL21687438W  Practical IoT Hacking                                                                      21     0               0.00            0           0.0000          False            
+technology  /works/OL21690246W  Cyber Security Education                                                                   21     0               0.00            0           0.0000          False            
+science     /works/OL21691989W  A Life on Our Planet                                                                       21     0               0.00            0           0.0000          False            
+technology  /works/OL21697044W  Computer Concepts and Management Information Systems                                       21     0               0.00            0           0.0000          False            
+history     /works/OL21697093W  Blood and Oil                                                                              21     0               0.00            0           0.0000          False            
+science     /works/OL21697514W  Building Thinking Classrooms in Mathematics, Grades K-12                                   21     0               0.00            0           0.0000          False            
+science     /works/OL21709913W  Cambridge O Level Physics                                                                  21     0               0.00            0           0.0000          False            
+science     /works/OL21709918W  Cambridge o Level Biology                                                                  21     0               0.00            0           0.0000          False            
+science     /works/OL21709929W  Cambridge IGCSE(tm) Biology 4th Edition                                                    21     0               0.00            0           0.0000          False            
+technology  /works/OL21710711W  CompTIA Security+ Study Guide                                                              21     0               0.00            0           0.0000          False            
+science     /works/OL21711213W  Bitch                                                                                      21     0               0.00            0           0.0000          False            
+science     /works/OL21806051W  The Disordered Cosmos                                                                      21     0               0.00            0           0.0000          False            
+technology  /works/OL21893953W  Liftoff                                                                                    21     0               0.00            0           0.0000          False            
+history     /works/OL21914903W  Sum of Us                                                                                  21     0               0.00            0           0.0000          False            
+history     /works/OL21972023W  Follow the Money                                                                           21     0               0.00            0           0.0000          False            
+literature  /works/OL22017172W  Dog Man                                                                                    21     0               0.00            0           0.0000          False            
+science     /works/OL22027945W  Everything You Need to Ace Biology in One Big Fat Notebook                                 21     0               0.00            0           0.0000          False            
+technology  /works/OL22139389W  Callister's Materials Science and Engineering                                              21     0               0.00            0           0.0000          False            
+technology  /works/OL22427538W  Responsive Web Design with HTML5 and CSS                                                   21     0               0.00            0           0.0000          False            
+history     /works/OL22944834W  THE NINE LIVES OF PAKISTAN: DISPATCHES FROM A DIVIDED NATION                               21     0               0.00            0           0.0000          False            
+history     /works/OL2330507W   Mga gunita ng himagsikan                                                                   21     0               0.00            0           0.0000          False            
+literature  /works/OL23563282W  It Happened One Summer                                                                     21     0               0.00            0           0.0000          False            
+technology  /works/OL23974419W  The Art of Electronics                                                                     21     0               0.00            0           0.0000          False            
+science     /works/OL24148800W  Guyton And Hall Textbook Of Medical Physiology With Access Code 3Ed                        21     0               0.00            0           0.0000          False            
+technology  /works/OL24150725W  Introduction to Computation and Programming Using Python, third edition                    21     0               0.00            0           0.0000          False            
+technology  /works/OL24210279W  The Pentester BluePrint                                                                    21     0               0.00            0           0.0000          False            
+science     /works/OL24217597W  A Thousand Brains                                                                          21     0               0.00            0           0.0000          False            
+technology  /works/OL24227723W  Coding Roblox Games Made Easy                                                              21     0               0.00            0           0.0000          False            
+science     /works/OL24314956W  The God Equation                                                                           21     0               0.00            0           0.0000          False            
+history     /works/OL24326153W  Empireland                                                                                 21     0               0.00            0           0.0000          False            
+history     /works/OL24345557W  The Happiest Man on Earth                                                                  21     0               0.00            0           0.0000          False            
+history     /works/OL24356022W  Messy Roots                                                                                21     0               0.00            0           0.0000          False            
+technology  /works/OL24482017W  How Cybersecurity Really Works                                                             21     0               0.00            0           0.0000          False            
+technology  /works/OL24482043W  How to Hack Like a Ghost                                                                   21     0               0.00            0           0.0000          False            
+science     /works/OL24513723W  Helgoland                                                                                  21     0               0.00            0           0.0000          False            
+history     /works/OL24557376W  Man's Search for Meaning adapted for Young Adults [adaptation]                             21     0               0.00            0           0.0000          False            
+science     /works/OL24602178W  Quantum physics for beginners                                                              21     0               0.00            0           0.0000          False            
+science     /works/OL24695145W  Cambridge IGCSE™ Biology Coursebook with Digital Access                                    21     0               0.00            0           0.0000          False            
+science     /works/OL24739863W  The Age of A.I.                                                                            21     0               0.00            0           0.0000          False            
+technology  /works/OL24783542W  The YouTube Formula                                                                        21     0               0.00            0           0.0000          False            
+history     /works/OL24856436W  Hero Of Two Worlds                                                                         21     0               0.00            0           0.0000          False            
+science     /works/OL25032513W  Lippincott Illustrated Reviews                                                             21     0               0.00            0           0.0000          False            
+technology  /works/OL25172875W  CompTIA Network+ Guide to Networks                                                         21     0               0.00            0           0.0000          False            
+technology  /works/OL25188681W  Machine Learning for Algorithmic Trading                                                   21     0               0.00            0           0.0000          False            
+technology  /works/OL25245627W  IoT                                                                                        21     0               0.00            0           0.0000          False            
+history     /works/OL25247372W  What Britain Did to Nigeria                                                                21     0               0.00            0           0.0000          False            
+history     /works/OL25273218W  Africa Is Not a Country                                                                    21     0               0.00            0           0.0000          False            
+technology  /works/OL25317943W  Data Communication and Computer Networks                                                   21     0               0.00            0           0.0000          False            
+science     /works/OL25321529W  Scary Smart                                                                                21     0               0.00            0           0.0000          False            
+science     /works/OL25322594W  Introduction to Kinesiology                                                                21     0               0.00            0           0.0000          False            
+science     /works/OL25336368W  The Man from the Future                                                                    21     0               0.00            0           0.0000          False            
+technology  /works/OL25339745W  Python Object-Oriented Programming                                                         21     0               0.00            0           0.0000          False            
+literature  /works/OL25363307W  Dork Diaries Collection                                                                    21     0               0.00            0           0.0000          False            
+history     /works/OL25418772W  White Malice                                                                               21     0               0.00            0           0.0000          False            
+science     /works/OL25445280W  Everything You Need to Ace Pre-Algebra and Algebra I in One Big Fat Notebook               21     0               0.00            0           0.0000          False            
+science     /works/OL25455241W  How to Take over the World                                                                 21     0               0.00            0           0.0000          False            
+technology  /works/OL25758187W  Cybersecurity                                                                              21     0               0.00            0           0.0000          False            
+science     /works/OL25760343W  Selective Anatomy Vol 1, 2nd Edition                                                       21     0               0.00            0           0.0000          False            
+history     /works/OL25760865W  Themes in Roman Society and Culture                                                        21     0               0.00            0           0.0000          False            
+technology  /works/OL25765532W  Cambridge IGCSE and o Level Computer Science Second Edition                                21     0               0.00            0           0.0000          False            
+science     /works/OL25767103W  Principles of Neural Science, Sixth Edition                                                21     0               0.00            0           0.0000          False            
+science     /works/OL25771646W  Junqueira's Basic Histology                                                                21     0               0.00            0           0.0000          False            
+technology  /works/OL25773486W  Data Communications and Networking with TCP/IP Protocol Suite                              21     0               0.00            0           0.0000          False            
+history     /works/OL25774131W  People Love Dead Jews                                                                      21     0               0.00            0           0.0000          False            
+technology  /works/OL25790193W  Introduction to IoT                                                                        21     0               0.00            0           0.0000          False            
+technology  /works/OL25792375W  Cambridge IGCSE(tm) and o Level Computer Science Coursebook with Digital Access (2 Years)  21     0               0.00            0           0.0000          False            
+technology  /works/OL25804647W  Python for Geeks                                                                           21     0               0.00            0           0.0000          False            
+science     /works/OL25815646W  An Immense World                                                                           21     0               0.00            0           0.0000          False            
+literature  /works/OL25960186W  Set on You                                                                                 21     0               0.00            0           0.0000          False            
+technology  /works/OL26124818W  Crafting Interpreters                                                                      21     0               0.00            0           0.0000          False            
+literature  /works/OL26201864W  The Fine Print                                                                             21     0               0.00            0           0.0000          False            
+technology  /works/OL26332935W  Textilepedia                                                                               21     0               0.00            0           0.0000          False            
+science     /works/OL26337556W  Cambridge IGCSE® and o Level Complete Physics                                              21     0               0.00            0           0.0000          False            
+history     /works/OL26355405W  Palace Papers                                                                              21     0               0.00            0           0.0000          False            
+science     /works/OL26515466W  Research Methodology                                                                       21     0               0.00            0           0.0000          False            
+history     /works/OL26515865W  India That Is Bharat                                                                       21     0               0.00            0           0.0000          False            
+science     /works/OL2657847W   Biology                                                                                    21     0               0.00            0           0.0000          False            
+history     /works/OL2665176W   Alexander Hamilton                                                                         21     0               0.00            0           0.0000          False            
+technology  /works/OL26692122W  CISM Review Questions, Answers & Explanations Manual 10th Edition                          21     0               0.00            0           0.0000          False            
+technology  /works/OL26766499W  Injection Mold Design Handbook                                                             21     0               0.00            0           0.0000          False            
+science     /works/OL26768447W  Data Science                                                                               21     0               0.00            0           0.0000          False            
+science     /works/OL26768541W  Designing Machine Learning Systems                                                         21     0               0.00            0           0.0000          False            
+technology  /works/OL2694021W   Introduction to environmental engineering and science                                      21     0               0.00            0           0.0000          False            
+technology  /works/OL27085922W  JavaScript from Beginner to Professional                                                   21     0               0.00            0           0.0000          False            
+history     /works/OL27170874W  Stay True                                                                                  21     0               0.00            0           0.0000          False            
+science     /works/OL271751W    The Pleasure of Finding Things Out                                                         21     0               0.00            0           0.0000          False            
+technology  /works/OL2722401W   A history of graphic design                                                                21     0               0.00            0           0.0000          False            
+technology  /works/OL27275831W  Programming in ANSI C                                                                      21     0               0.00            0           0.0000          False            
+history     /works/OL27294169W  Confidence Man                                                                             21     0               0.00            0           0.0000          False            
+history     /works/OL27294413W  The Diary of a Young Girl- Anne Frank                                                      21     0               0.00            0           0.0000          False            
+science     /works/OL27412373W  Machine Learning with Pytorch and Scikit-Learn                                             21     0               0.00            0           0.0000          False            
+technology  /works/OL27415386W  Azure Data Engineer Associate Certification Guide                                          21     0               0.00            0           0.0000          False            
+literature  /works/OL27524355W  If You Could See the Sun                                                                   21     0               0.00            0           0.0000          False            
+history     /works/OL27634W     Angela's Ashes                                                                             21     0               0.00            0           0.0000          False            
+literature  /works/OL27678542W  Terms and Conditions                                                                       21     0               0.00            0           0.0000          False            
+science     /works/OL277185W    Biology                                                                                    21     0               0.00            0           0.0000          False            
+literature  /works/OL27720239W  Fierce King                                                                                21     0               0.00            0           0.0000          False            
+science     /works/OL27740936W  Neuroqueer Heresies                                                                        21     0               0.00            0           0.0000          False            
+history     /works/OL27816119W  Pirate Enlightenment                                                                       21     0               0.00            0           0.0000          False            
+history     /works/OL27892172W  Voices of Freedom                                                                          21     0               0.00            0           0.0000          False            
+history     /works/OL2810429W   Black like me                                                                              21     0               0.00            0           0.0000          False            
+technology  /works/OL2859197W   Systems analysis and design                                                                21     0               0.00            0           0.0000          False            
+literature  /works/OL28703803W  Final Offer                                                                                21     0               0.00            0           0.0000          False            
+technology  /works/OL28719517W  Exploring Microsoft 365                                                                    21     0               0.00            0           0.0000          False            
+science     /works/OL28880474W  Ecology in a Changing World                                                                21     0               0.00            0           0.0000          False            
+technology  /works/OL28945709W  Designing and Prototyping Interfaces with Figma                                            21     0               0.00            0           0.0000          False            
+literature  /works/OL29049148W  Days at the Morisaki Bookshop                                                              21     0               0.00            0           0.0000          False            
+history     /works/OL29240850W  Spare                                                                                      21     0               0.00            0           0.0000          False            
+science     /works/OL2950942W   The Demon-Haunted World                                                                    21     0               0.00            0           0.0000          False            
+science     /works/OL2950948W   Pale Blue Dot                                                                              21     0               0.00            0           0.0000          False            
+science     /works/OL29607W     The earth                                                                                  21     0               0.00            0           0.0000          False            
+history     /works/OL2978165W   Creating Black Americans                                                                   21     0               0.00            0           0.0000          False            
+technology  /works/OL3008760W   Introduction to chemical engineering thermodynamics                                        21     0               0.00            0           0.0000          False            
+technology  /works/OL3026106W   The Hermle service manual                                                                  21     0               0.00            0           0.0000          False            
+history     /works/OL31123W     Ain't I a Woman                                                                            21     0               0.00            0           0.0000          False            
+science     /works/OL31821W     Discrete Mathematics and Its Applications                                                  21     0               0.00            0           0.0000          False            
+technology  /works/OL3241325W   Environmental impact assessment                                                            21     0               0.00            0           0.0000          False            
+science     /works/OL3258255W   The Tao of Physics                                                                         21     0               0.00            0           0.0000          False            
+technology  /works/OL3267304W   Structure and Interpretation of Computer Programs (SICP)                                   21     0               0.00            0           0.0000          False            
+science     /works/OL3269846W   Cell and Molecular Biology                                                                 21     0               0.00            0           0.0000          False            
+technology  /works/OL3275955W   Computer science                                                                           21     0               0.00            0           0.0000          False            
+science     /works/OL3334843W   Fundamentals of ecology                                                                    21     0               0.00            0           0.0000          False            
+technology  /works/OL3339807W   Electronic communication systems                                                           21     0               0.00            0           0.0000          False            
+science     /works/OL3343325W   General chemistry                                                                          21     0               0.00            0           0.0000          False            
+technology  /works/OL34027940W  Surviving to Drive                                                                         21     0               0.00            0           0.0000          False            
+science     /works/OL3502985W   Discrete Mathematics with Applications                                                     21     0               0.00            0           0.0000          False            
+science     /works/OL3535885W   Botany                                                                                     21     0               0.00            0           0.0000          False            
+technology  /works/OL35722382W  Mastering Windows Server 2022                                                              21     0               0.00            0           0.0000          False            
+history     /works/OL35771902W  Some People Need Killing                                                                   21     0               0.00            0           0.0000          False            
+history     /works/OL3723921W   A Comprehensive History of Assam                                                           21     0               0.00            0           0.0000          False            
+technology  /works/OL37580361W  CCNA 200-301 Official Cert Guide Library                                                   21     0               0.00            0           0.0000          False            
+history     /works/OL37583185W  The Demon of Unrest                                                                        21     0               0.00            0           0.0000          False            
+literature  /works/OL37855093W  Reckless                                                                                   21     0               0.00            0           0.0000          False            
+technology  /works/OL37985912W  Computer Architecture                                                                      21     0               0.00            0           0.0000          False            
+literature  /works/OL3923952W   人間失格                                                                                       21     0               0.00            0           0.0000          False            
+technology  /works/OL3939153W   Advanced concepts in operating systems                                                     21     0               0.00            0           0.0000          False            
+technology  /works/OL4085889W   Microprocessors and interfacing                                                            21     0               0.00            0           0.0000          False            
+science     /works/OL4280588W   Microbiology                                                                               21     0               0.00            0           0.0000          False            
+technology  /works/OL4295987W   Fundamentals of engineering electromagnetics                                               21     0               0.00            0           0.0000          False            
+science     /works/OL4301885W   Applied mathematics for business, economics, and the social sciences                       21     0               0.00            0           0.0000          False            
+science     /works/OL4480634W   Principles of genetics                                                                     21     0               0.00            0           0.0000          False            
+history     /works/OL461064W    Diana, Her True Story                                                                      21     0               0.00            0           0.0000          False            
+technology  /works/OL4770496W   The art of electronics                                                                     21     0               0.00            0           0.0000          False            
+history     /works/OL478550W    Band of Brothers                                                                           21     0               0.00            0           0.0000          False            
+technology  /works/OL4793287W   The processes of technological innovation                                                  21     0               0.00            0           0.0000          False            
+technology  /works/OL4805822W   Basic electrical engineering                                                               21     0               0.00            0           0.0000          False            
+science     /works/OL485862W    Elementary linear algebra                                                                  21     0               0.00            0           0.0000          False            
+history     /works/OL4975846W   Assata                                                                                     21     0               0.00            0           0.0000          False            
+history     /works/OL50283W     A People's History of the United States                                                    21     0               0.00            0           0.0000          False            
+science     /works/OL514626W    Six Easy Pieces                                                                            21     0               0.00            0           0.0000          False            
+science     /works/OL5255136W   Cell and Molecular Biology                                                                 21     0               0.00            0           0.0000          False            
+technology  /works/OL5264255W   Linear and nonlinear circuits                                                              21     0               0.00            0           0.0000          False            
+science     /works/OL529850W    Introductory Chemistry                                                                     21     0               0.00            0           0.0000          False            
+technology  /works/OL5354560W   Environmental engineering                                                                  21     0               0.00            0           0.0000          False            
+technology  /works/OL550047W    Architectural graphic standards                                                            21     0               0.00            0           0.0000          False            
+technology  /works/OL5603179W   Hacking                                                                                    21     0               0.00            0           0.0000          False            
+technology  /works/OL5616005W   The Horolovar 400-day clock repair guide                                                   21     0               0.00            0           0.0000          False            
+technology  /works/OL56272W     Computer networking                                                                        21     0               0.00            0           0.0000          False            
+history     /works/OL6026098W   Farewell to Manzanar                                                                       21     0               0.00            0           0.0000          False            
+science     /works/OL65071W     Physics for scientists and engineers                                                       21     0               0.00            0           0.0000          False            
+history     /works/OL6656468W   Raiders in Kashmir                                                                         21     0               0.00            0           0.0000          False            
+science     /works/OL70824W     Lehninger principles of biochemistry                                                       21     0               0.00            0           0.0000          False            
+technology  /works/OL71633W     My inventions                                                                              21     0               0.00            0           0.0000          False            
+science     /works/OL742483W    Shapes in the Sky                                                                          21     0               0.00            0           0.0000          False            
+history     /works/OL8034119W   A Long Way Gone                                                                            21     0               0.00            0           0.0000          False            
+technology  /works/OL804638W    Hackers                                                                                    21     0               0.00            0           0.0000          False            
+science     /works/OL8227669W   Organic Chemistry                                                                          21     0               0.00            0           0.0000          False            
+history     /works/OL85714W     A different mirror                                                                         21     0               0.00            0           0.0000          False            
+technology  /works/OL8578577W   Don't Make Me Think                                                                        21     0               0.00            0           0.0000          False            
+technology  /works/OL8837875W   Ethical Hacking                                                                            21     0               0.00            0           0.0000          False            
+science     /works/OL8838576W   Essential Maths                                                                            21     0               0.00            0           0.0000          False            
+technology  /works/OL891212W    Electronic communications systems                                                          21     0               0.00            0           0.0000          False            
+science     /works/OL912133W    Elements                                                                                   21     0               0.00            0           0.0000          False            
+technology  /works/OL9305390W   Object-oriented Programming with C++                                                       21     0               0.00            0           0.0000          False            
+science     /works/OL937456W    A Beautiful Mind                                                                           21     0               0.00            0           0.0000          False            
+history     /works/OL20692535W  The Room Where It Happened                                                                 21     0               0.00            -1          -0.0182         False            
+
+(600 rows)
+=== 05_subject_comparison.sql
+subject     eligible_works  mean_rel_growth  sd_rel_growth  mean_abs_growth  median_abs_growth  mean_pairs
+----------  --------------  ---------------  -------------  ---------------  -----------------  ----------
+history     150             0.00126          0.00253        0.364            0.048              21.0      
+literature  150             0.00099          0.00109        2.890            1.786              21.0      
+science     150             0.00098          0.00168        0.292            0.000              21.0      
+technology  150             0.00117          0.00222        0.253            0.000              21.0      
+
+(4 rows)
+=== 06_provenance_failure_audit.sql
+kind  run_id  item  detail  reason  evidence_file
+----  ------  ----  ------  ------  -------------
+
+(0 rows)
