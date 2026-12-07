@@ -18,9 +18,9 @@ export PYTHONPATH=src             # Windows PowerShell: $env:PYTHONPATH = "src" 
 python -m pytest -q
 ```
 On Windows PowerShell, if activation is blocked, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force` first.
-Tests that need PostgreSQL are skipped when it is not running; a default run without Docker reports `142 passed, 14 skipped`
+Tests that need PostgreSQL are skipped when it is not running; a default run without Docker reports `142 passed, 14 skipped` (`156 passed` with the database running)
 (about 2.5 minutes). No account, API key or cloud service is needed to inspect, test or rebuild this project. Only the
-collector needs a contact e-mail for the Open Library User-Agent: copy `.env.example` and set `OPENLIBRARY_CONTACT_EMAIL`.
+collector needs a contact e-mail for the Open Library User-Agent: set the environment variable `OPENLIBRARY_CONTACT_EMAIL` to your own e-mail address (the program does not read `.env`; `.env.example` only shows the name). PowerShell: `$env:OPENLIBRARY_CONTACT_EMAIL = "you@example.com"`; bash: `export OPENLIBRARY_CONTACT_EMAIL=you@example.com`.
 
 ## The collected data
 `data/cohort/` holds the frozen cohort (`cohort_frozen.csv`, its SHA-256, the freeze report, the discovery queries).
@@ -36,6 +36,16 @@ docker compose up -d db                              # local throw-away database
 python -m bilimtrend.load                            # schema + cohort + every run; safe to repeat (skips loaded runs)
 python -m bilimtrend.query db/queries/01_run_health.sql
 ```
+Without Docker or administrator rights (this is how the database was run for the report): download the PostgreSQL 16 Windows binaries ZIP from EDB (no installer), extract it, and run in PowerShell (set `$pg` to the extracted `bin` folder):
+```powershell
+$pg = "C:\dev\pgsql\pgsql\bin"
+& "$pg\initdb.exe" -D C:\dev\pgdata -U postgres -A trust -E UTF8
+& "$pg\pg_ctl.exe" -D C:\dev\pgdata -l C:\dev\pg.log -o "-p 5432" start
+& "$pg\psql.exe" -U postgres -c "CREATE USER bilimtrend WITH PASSWORD 'bilimtrend' CREATEDB;" -c "CREATE DATABASE bilimtrend OWNER bilimtrend;"
+python -m bilimtrend.load
+```
+The default connection is `postgresql://bilimtrend:bilimtrend@localhost:5432/bilimtrend`; set `DATABASE_URL` to use another database. Stop the server with `& "$pg\pg_ctl.exe" -D C:\dev\pgdata stop`. These are local throw-away credentials (trust authentication); do not use them anywhere else.
+
 Schema: `db/schema.sql` (explained in `docs/database.md`). Queries: `db/queries/01..06_*.sql`.
 
 ## Statistics and charts (reproduce the report results)
