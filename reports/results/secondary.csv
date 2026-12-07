@@ -1,0 +1,4 @@
+question,n_recent,n_older,statistic,p,effect,effect_name,ci_low,ci_high,sensitivity_p,n,pearson_r_log,df,method,n_persistent,p_holm,significant_holm
+RQ1 recent (2020+) vs older,222.0,378.0,-0.12873523508515408,0.897649920190871,-0.012343253786342745,Hedges g (recent - older),-0.1780778513837604,0.15339134381107492,1.1941108363628893e-06,,,,,,0.897649920190871,False
+RQ3 edition count vs growth,,,0.37669081777795965,1.152371748191356e-21,0.37669081777795965,Spearman rho,,,0.03104268008965544,600.0,0.08805233097060958,,,,3.457115244574068e-21,True
+RQ4 subject vs persistent grower,,,6.0200668896321075,0.25047495250474955,0.10016708449412667,Cramer's V,,,,600.0,,3.0,Monte Carlo permutation (10000),2.0,0.5009499050094991,False

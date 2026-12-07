@@ -1,0 +1,52 @@
+STATUS: FINAL
+window 2026-11-16 .. 2026-12-07; works 600; days 22; valid snapshots 13200; coverage 1.000; eligible works 600
+
+H1 Welch ANOVA on rbar (relative daily growth), one value per eligible work
+  F(3, 314) = 0.716, p = 0.543, omega2 = -0.001274 [95% CI -0.004157, 0.01769]
+  Kruskal-Wallis H = 26.56, p = 7.263e-06; variance ratio 5.407
+  ordering of subject means (high to low): history > technology > literature > science
+
+   subject   n     mean   median       sd  skewness
+   science 150 0.000975 0.000000 0.001681  2.329868
+technology 150 0.001166 0.000000 0.002220  2.605545
+   history 150 0.001256 0.000231 0.002532  6.781725
+literature 150 0.000986 0.000659 0.001089  2.024650
+
+Games-Howell (no extra Holm step, Amendment 1)
+   group_a    group_b  mean_diff       se         t         df        p    ci_low  ci_high
+   science technology  -0.000191 0.000227 -0.839320 277.587661 0.835662 -0.000778 0.000397
+   science    history  -0.000281 0.000248 -1.133235 258.998834 0.669324 -0.000923 0.000360
+   science literature  -0.000011 0.000164 -0.069013 255.301221 0.999882 -0.000434 0.000412
+technology    history  -0.000090 0.000275 -0.328656 293.000596 0.987727 -0.000801 0.000620
+technology literature   0.000180 0.000202  0.889335 216.753440 0.810408 -0.000343 0.000702
+   history literature   0.000270 0.000225  1.199485 202.288981 0.627877 -0.000313 0.000853
+
+Dunn (Holm-adjusted; sensitivity)
+   group_a    group_b  rank_diff         z        p   p_holm
+   science technology   2.360000  0.122355 0.902618 0.902618
+   science    history -31.976667 -1.657846 0.097348 0.225129
+   science literature -84.756667 -4.394252 0.000011 0.000056
+technology    history -34.336667 -1.780202 0.075043 0.225129
+technology literature -87.116667 -4.516608 0.000006 0.000038
+   history literature -52.780000 -2.736406 0.006211 0.024846
+
+Secondary questions (Holm across RQ1, RQ3, RQ4)
+                        question  n_recent  n_older  statistic            p    effect               effect_name    ci_low  ci_high  sensitivity_p     n  pearson_r_log  df                          method  n_persistent       p_holm  significant_holm
+     RQ1 recent (2020+) vs older     222.0    378.0  -0.128735 8.976499e-01 -0.012343 Hedges g (recent - older) -0.178078 0.153391       0.000001   NaN            NaN NaN                             NaN           NaN 8.976499e-01             False
+     RQ3 edition count vs growth       NaN      NaN   0.376691 1.152372e-21  0.376691              Spearman rho       NaN      NaN       0.031043 600.0       0.088052 NaN                             NaN           NaN 3.457115e-21              True
+RQ4 subject vs persistent grower       NaN      NaN   6.020067 2.504750e-01  0.100167                Cramer's V       NaN      NaN            NaN 600.0            NaN 3.0 Monte Carlo permutation (10000)           2.0 5.009499e-01             False
+
+Robustness of H1
+                                            scenario value  n_eligible                                                           n_by_subject         F            p    omega2    kruskal_p  significant                              ordering  stable_vs_primary
+             primary: relative growth, coverage rule r_bar         600 {"history": 150, "literature": 150, "science": 150, "technology": 150}  0.716020 5.430332e-01 -0.001274 7.263167e-06        False history>technology>literature>science               True
+                  growth definition: absolute change g_bar         600 {"history": 150, "literature": 150, "science": 150, "technology": 150} 22.374099 3.670985e-13  0.229438 8.476663e-42         True literature>history>science>technology              False
+                    coverage rule: at least 12 pairs r_bar         600 {"history": 150, "literature": 150, "science": 150, "technology": 150}  0.716020 5.430332e-01 -0.001274 7.263167e-06        False history>technology>literature>science               True
+                     coverage rule: at least 1 pairs r_bar         600 {"history": 150, "literature": 150, "science": 150, "technology": 150}  0.716020 5.430332e-01 -0.001274 7.263167e-06        False history>technology>literature>science               True
+    extreme values: top 1% by starting count removed r_bar         594 {"history": 150, "literature": 144, "science": 150, "technology": 150}  0.651755 5.823649e-01 -0.001563 8.845993e-06        False history>technology>literature>science               True
+elapsed time: pairs 20-28 h apart only (Amendment 4) r_bar         600 {"history": 150, "literature": 150, "science": 150, "technology": 150}  1.231031 2.983961e-01 -0.000395 1.457005e-12        False literature>technology>science>history              False
+
+Robustness of RQ4 persistence threshold
+ threshold   n  n_persistent     chi2        p  cramers_v                          method  stable_vs_primary
+       0.5 600             3 9.045226 0.060894   0.122782 Monte Carlo permutation (10000)               True
+       0.6 600             2 6.020067 0.250475   0.100167 Monte Carlo permutation (10000)               True
+       0.7 600             1 3.005008 1.000000   0.070770 Monte Carlo permutation (10000)               True

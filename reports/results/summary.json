@@ -1,0 +1,65 @@
+{
+  "status": "FINAL",
+  "first_day": "2026-11-16",
+  "last_day": "2026-12-07",
+  "unique_works": 600,
+  "days_with_data": 22,
+  "valid_snapshots": 13200,
+  "coverage": 1.0,
+  "valid_pairs": 12600,
+  "eligible_works": 600,
+  "h1_relative": {
+    "value": "r_bar",
+    "n_eligible": 600,
+    "groups": [
+      "science",
+      "technology",
+      "history",
+      "literature"
+    ],
+    "F": 0.7160196535534531,
+    "df1": 3,
+    "df2": 314.0106900311178,
+    "p": 0.543033196964581,
+    "omega2": -0.0012740207868116354,
+    "omega2_ci_low": -0.004156950355480435,
+    "omega2_ci_high": 0.017691320383596724,
+    "kruskal_H": 26.564828936527412,
+    "kruskal_p": 7.263166576052376e-06,
+    "significant": false,
+    "ordering": [
+      "history",
+      "technology",
+      "literature",
+      "science"
+    ],
+    "variance_ratio": 5.407212253098517
+  },
+  "h1_absolute_sensitivity": {
+    "value": "g_bar",
+    "n_eligible": 600,
+    "groups": [
+      "science",
+      "technology",
+      "history",
+      "literature"
+    ],
+    "F": 22.374098866971323,
+    "df1": 3,
+    "df2": 315.8180008278585,
+    "p": 3.670984843745707e-13,
+    "omega2": 0.2294382699510271,
+    "omega2_ci_low": 0.170439033753214,
+    "omega2_ci_high": 0.33225900602372727,
+    "kruskal_H": 193.96886132523014,
+    "kruskal_p": 8.476663252191525e-42,
+    "significant": true,
+    "ordering": [
+      "literature",
+      "history",
+      "science",
+      "technology"
+    ],
+    "variance_ratio": 59.27327328496703
+  }
+}
