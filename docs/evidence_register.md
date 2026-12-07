@@ -27,3 +27,7 @@
 | Final statistics and figures, complete 22-day window | 2026-12-07 10:39:17 +0500 | 7c25e294b79527d38e11f5c1e9c105450a31660a |
 
 The four checkpoints have no separate LMS form or deadline, so each state is mapped to an existing commit and recorded here. Checkpoints 1 and 2 were mapped on 2 December 2026 and checkpoint 3 was remapped on 7 December 2026 (see docs/decision_log.md). No commit was created, moved or rewritten for this purpose.
+
+## Update of 7 December 2026 (second remapping): checkpoint 1
+
+Checkpoint 1 is remapped from af79541c4b8230ac01fc23feb58b0887d09a30a1 to 2195118c0aeaadb3fc01a5d5942ad2285fc43ae7 (PR #11 merge, 16 November 2026), the first commit that stores records in PostgreSQL and retrieves them with SQL queries, as the brief requires at checkpoint 1. The earlier mapping stays visible. Rule, per-checkpoint value statements, test specifications and the results of running each commit on 7 December 2026 are in docs/checkpoints.md. This entry was written on 7 December 2026, not at the time of the commits.
