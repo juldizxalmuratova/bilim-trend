@@ -1,0 +1,195 @@
+{
+  "created_utc": "2026-12-07T05:27:49+00:00",
+  "origins": [
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "archived_rows": 1200,
+  "evaluated_rows": 1200,
+  "dropped_for_missing_outcome": 0,
+  "metrics": {
+    "zero": {
+      "n": 1200.0,
+      "mae": 0.4883,
+      "rmse": 6.0328,
+      "n_nonzero": 30.0,
+      "mae_nonzero": 19.5333
+    },
+    "previous": {
+      "n": 1200.0,
+      "mae": 0.8742,
+      "rmse": 8.0333,
+      "n_nonzero": 30.0,
+      "mae_nonzero": 22.5667
+    },
+    "ridge": {
+      "n": 1200.0,
+      "mae": 1.4798,
+      "rmse": 6.0001,
+      "n_nonzero": 30.0,
+      "mae_nonzero": 17.621
+    },
+    "rf": {
+      "n": 1200.0,
+      "mae": 1.2468,
+      "rmse": 5.6702,
+      "n_nonzero": 30.0,
+      "mae_nonzero": 16.455
+    }
+  },
+  "mae_difference_vs_baseline": {
+    "ridge_vs_zero": {
+      "diff": 0.9914,
+      "ci_low": 0.912,
+      "ci_high": 1.0734,
+      "works": 600
+    },
+    "ridge_vs_previous": {
+      "diff": 0.6056,
+      "ci_low": 0.2549,
+      "ci_high": 0.8625,
+      "works": 600
+    },
+    "rf_vs_zero": {
+      "diff": 0.7584,
+      "ci_low": 0.6069,
+      "ci_high": 0.9275,
+      "works": 600
+    },
+    "rf_vs_previous": {
+      "diff": 0.3726,
+      "ci_low": -0.03,
+      "ci_high": 0.6865,
+      "works": 600
+    },
+    "previous_vs_zero": {
+      "diff": 0.3858,
+      "ci_low": 0.1542,
+      "ci_high": 0.71,
+      "works": 600
+    }
+  },
+  "by_subject": {
+    "history": {
+      "zero": {
+        "n": 300.0,
+        "mae": 0.04,
+        "rmse": 0.3367,
+        "n_nonzero": 5.0,
+        "mae_nonzero": 2.4
+      },
+      "previous": {
+        "n": 300.0,
+        "mae": 0.0467,
+        "rmse": 0.3464,
+        "n_nonzero": 5.0,
+        "mae_nonzero": 2.4
+      },
+      "ridge": {
+        "n": 300.0,
+        "mae": 0.6311,
+        "rmse": 0.7922,
+        "n_nonzero": 5.0,
+        "mae_nonzero": 1.381
+      },
+      "rf": {
+        "n": 300.0,
+        "mae": 0.3368,
+        "rmse": 0.7426,
+        "n_nonzero": 5.0,
+        "mae_nonzero": 1.4858
+      }
+    },
+    "literature": {
+      "zero": {
+        "n": 300.0,
+        "mae": 1.7367,
+        "rmse": 11.9612,
+        "n_nonzero": 18.0,
+        "mae_nonzero": 28.9444
+      },
+      "previous": {
+        "n": 300.0,
+        "mae": 3.1967,
+        "rmse": 15.9458,
+        "n_nonzero": 18.0,
+        "mae_nonzero": 34.0
+      },
+      "ridge": {
+        "n": 300.0,
+        "mae": 4.0911,
+        "rmse": 11.8501,
+        "n_nonzero": 18.0,
+        "mae_nonzero": 26.3593
+      },
+      "rf": {
+        "n": 300.0,
+        "mae": 4.007,
+        "rmse": 11.1976,
+        "n_nonzero": 18.0,
+        "mae_nonzero": 24.1855
+      }
+    },
+    "science": {
+      "zero": {
+        "n": 300.0,
+        "mae": 0.13,
+        "rmse": 1.3796,
+        "n_nonzero": 5.0,
+        "mae_nonzero": 7.8
+      },
+      "previous": {
+        "n": 300.0,
+        "mae": 0.2,
+        "rmse": 1.8,
+        "n_nonzero": 5.0,
+        "mae_nonzero": 7.8
+      },
+      "ridge": {
+        "n": 300.0,
+        "mae": 0.6908,
+        "rmse": 1.4639,
+        "n_nonzero": 5.0,
+        "mae_nonzero": 7.0355
+      },
+      "rf": {
+        "n": 300.0,
+        "mae": 0.3722,
+        "rmse": 1.4264,
+        "n_nonzero": 5.0,
+        "mae_nonzero": 7.5033
+      }
+    },
+    "technology": {
+      "zero": {
+        "n": 300.0,
+        "mae": 0.0467,
+        "rmse": 0.7024,
+        "n_nonzero": 2.0,
+        "mae_nonzero": 7.0
+      },
+      "previous": {
+        "n": 300.0,
+        "mae": 0.0533,
+        "rmse": 0.7118,
+        "n_nonzero": 2.0,
+        "mae_nonzero": 7.0
+      },
+      "ridge": {
+        "n": 300.0,
+        "mae": 0.506,
+        "rmse": 0.8989,
+        "n_nonzero": 2.0,
+        "mae_nonzero": 6.0407
+      },
+      "rf": {
+        "n": 300.0,
+        "mae": 0.271,
+        "rmse": 0.7949,
+        "n_nonzero": 2.0,
+        "mae_nonzero": 6.6825
+      }
+    }
+  },
+  "git_commit": "02cc7621c34840292ed6d01c6d94ff0771b46917"
+}
