@@ -7,3 +7,6 @@ __pycache__/
 # local practice output, never commit:
 demo_run/
 rehearsal/
+# local test entries from the dashboard and ad-hoc query output, never commit:
+data/manual/
+query_results.txt

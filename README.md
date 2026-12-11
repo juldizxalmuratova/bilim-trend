@@ -19,7 +19,7 @@ python -m pytest -q
 ```
 On Windows PowerShell, if activation is blocked, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force` first.
 Tests that need PostgreSQL are skipped when it is not running; a default run without Docker reports `142 passed, 14 skipped` (`156 passed` with the database running)
-(about 2.5 minutes). No account, API key or cloud service is needed to inspect, test or rebuild this project. Only the
+(about 1 to 3 minutes). No account, API key or cloud service is needed to inspect, test or rebuild this project. Only the
 collector needs a contact e-mail for the Open Library User-Agent: set the environment variable `OPENLIBRARY_CONTACT_EMAIL` to your own e-mail address (the program does not read `.env`; `.env.example` only shows the name). PowerShell: `$env:OPENLIBRARY_CONTACT_EMAIL = "you@example.com"`; bash: `export OPENLIBRARY_CONTACT_EMAIL=you@example.com`.
 
 ## The collected data
@@ -105,3 +105,4 @@ after 7 Dec 2026.
 Collection is complete (22 of 22 days). Statistics, charts, the forecast evaluation and the dashboard are in the repository.
 `docs/evidence_register.md` maps each checkpoint to a commit hash and lists the key hashes; the AI-use record is
 `docs/ai_use_log.md`.
+Checkpoint value statements and test commands: `docs/checkpoints.md`. Issue-to-commit evidence chains: `docs/evidence_chains.md`.
